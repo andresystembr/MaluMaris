@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guia ComfyUI no Colab</title>
+  <meta name="claude:search" content="Step-by-step guide in Portuguese for setting up ComfyUI on Google Colab to generate AI images for a virtual influencer. Covers GPU setup, model download, and image generation workflow.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FAFAF9;
+      --bg-card: #FFFFFF;
+      --bg-code: #1E1E2E;
+      --text: #1C1917;
+      --text-muted: #78716C;
+      --accent: #D97706;
+      --accent-soft: #FEF3C7;
+      --green: #16A34A;
+      --green-soft: #DCFCE7;
+      --blue: #2563EB;
+      --blue-soft: #DBEAFE;
+      --red: #DC2626;
+      --red-soft: #FEE2E2;
+      --border: #E7E5E4;
+      --shadow: rgba(0,0,0,0.06);
+      --font: 'Inter', system-ui, sans-serif;
+      --mono: 'JetBrains Mono', monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0C0A09; --bg-card: #1C1917; --bg-code: #0C0A09;
+        --text: #FAFAF9; --text-muted: #A8A29E;
+        --accent: #F59E0B; --accent-soft: #422006;
+        --green: #4ADE80; --green-soft: #052E16;
+        --blue: #60A5FA; --blue-soft: #172554;
+        --red: #F87171; --red-soft: #450A0A;
+        --border: #292524; --shadow: rgba(0,0,0,0.3);
+        color-scheme: dark;
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0C0A09; --bg-card: #1C1917; --bg-code: #0C0A09;
+      --text: #FAFAF9; --text-muted: #A8A29E;
+      --accent: #F59E0B; --accent-soft: #422006;
+      --green: #4ADE80; --green-soft: #052E16;
+      --blue: #60A5FA; --blue-soft: #172554;
+      --red: #F87171; --red-soft: #450A0A;
+      --border: #292524; --shadow: rgba(0,0,0,0.3);
+      color-scheme: dark;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 32px 16px 64px;
+    }
+    .wrap { max-width: 680px; margin: 0 auto; }
+
+    h1 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      line-height: 1.2;
+    }
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 32px;
+    }
+    .time-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 24px;
+    }
+
+    .step {
+      position: relative;
+      padding-left: 48px;
+      margin-bottom: 36px;
+    }
+    .step-num {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .step::before {
+      content: '';
+      position: absolute;
+      left: 15px;
+      top: 36px;
+      bottom: -32px;
+      width: 2px;
+      background: var(--border);
+    }
+    .step:last-child::before { display: none; }
+
+    .step h2 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+    .step p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 1px 3px var(--shadow);
+      margin-bottom: 12px;
+    }
+
+    .alert {
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 0.85rem;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      margin-bottom: 12px;
+    }
+    .alert-warn { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent); }
+    .alert-ok { background: var(--green-soft); color: var(--green); border: 1px solid var(--green); }
+    .alert-info { background: var(--blue-soft); color: var(--blue); border: 1px solid var(--blue); }
+    .alert-icon { font-size: 1rem; flex-shrink: 0; margin-top: 1px; }
+
+    code {
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      background: var(--bg-code);
+      color: #CDD6F4;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    pre {
+      background: var(--bg-code);
+      color: #CDD6F4;
+      border-radius: 10px;
+      padding: 16px;
+      overflow-x: auto;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+    pre .comment { color: #6C7086; }
+    pre .string { color: #A6E3A1; }
+    pre .key { color: #89B4FA; }
+
+    .config-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    @media (max-width: 500px) { .config-grid { grid-template-columns: 1fr; } }
+    .config-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 0.82rem;
+    }
+    .config-item .label {
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 2px;
+    }
+    .config-item .value {
+      font-weight: 600;
+      font-family: var(--mono);
+      font-size: 0.85rem;
+    }
+
+    .checklist {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .checklist li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.88rem;
+      padding: 10px 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.15s;
+      user-select: none;
+    }
+    .checklist li:hover { background: var(--accent-soft); }
+    .check-box {
+      width: 20px; height: 20px;
+      border: 2px solid var(--border);
+      border-radius: 6px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s;
+    }
+    .checklist li.done .check-box {
+      background: var(--green);
+      border-color: var(--green);
+    }
+    .checklist li.done .check-box::after {
+      content: '\2713';
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+    .checklist li.done { opacity: 0.6; text-decoration: line-through; }
+
+    .prompt-box {
+      position: relative;
+    }
+    .copy-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: rgba(255,255,255,0.1);
+      border: none;
+      color: #CDD6F4;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-family: var(--font);
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .copy-btn:hover { background: rgba(255,255,255,0.2); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="time-badge">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      ~20 min para configurar
+    </div>
+
+    <h1>ComfyUI no Google Colab</h1>
+    <p class="subtitle">Guia passo a passo para gerar fotos da Malu Maris de graca, direto no navegador.</p>
+
+    <!-- Step 1 -->
+    <div class="step">
+      <div class="step-num">1</div>
+      <h2>Abrir o Google Colab</h2>
+      <p>Acesse <strong>colab.research.google.com</strong> e faca login com sua conta Google.</p>
+      <p>Clique em <strong>File > Upload notebook</strong> e suba o arquivo <code>MaluMaris_ComfyUI_Colab.ipynb</code></p>
+      <div class="alert alert-info">
+        <span class="alert-icon">i</span>
+        <span>O arquivo <code>.ipynb</code> esta na pasta <strong>Influencer</strong> do seu Desktop.</span>
+      </div>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="step">
+      <div class="step-num">2</div>
+      <h2>Ativar GPU gratuita</h2>
+      <p>Sem isso o Stable Diffusion nao funciona.</p>
+      <div class="card">
+        <p style="font-size:0.88rem; margin-bottom:0;">
+          <strong>Runtime</strong> (menu topo) &rarr; <strong>Change runtime type</strong> &rarr; Selecione <strong>T4 GPU</strong> &rarr; <strong>Save</strong>
+        </p>
+      </div>
+      <div class="alert alert-warn">
+        <span class="alert-icon">!</span>
+        <span>Se aparecer "Cannot connect to GPU", tente novamente em alguns minutos. Em horarios de pico a fila pode estar cheia.</span>
+      </div>
+    </div>
+
+    <!-- Step 3 -->
+    <div class="step">
+      <div class="step-num">3</div>
+      <h2>Executar as celulas na ordem</h2>
+      <p>Cada celula do notebook faz uma etapa. Execute com <code>Shift + Enter</code> ou clique no botao de play.</p>
+      <ul class="checklist" id="checklist">
+        <li onclick="toggle(this)"><div class="check-box"></div>Verificar GPU</li>
+        <li onclick="toggle(this)"><div class="check-box"></div>Instalar ComfyUI (~2 min)</li>
+        <li onclick="toggle(this)"><div class="check-box"></div>Baixar modelo RealVisXL (~8 min)</li>
+        <li onclick="toggle(this)"><div class="check-box"></div>Baixar VAE (~1 min)</li>
+        <li onclick="toggle(this)"><div class="check-box"></div>Instalar custom nodes (~1 min)</li>
+        <li onclick="toggle(this)"><div class="check-box"></div>Conectar Google Drive</li>
+        <li onclick="toggle(this)"><div class="check-box"></div>Iniciar ComfyUI e abrir o link</li>
+      </ul>
+    </div>
+
+    <!-- Step 4 -->
+    <div class="step">
+      <div class="step-num">4</div>
+      <h2>Configurar no ComfyUI</h2>
+      <p>Quando abrir a interface, ajuste estes blocos:</p>
+      <div class="config-grid">
+        <div class="config-item"><div class="label">Checkpoint</div><div class="value">RealVisXL V5.0</div></div>
+        <div class="config-item"><div class="label">Resolucao</div><div class="value">1024 x 1024</div></div>
+        <div class="config-item"><div class="label">Steps</div><div class="value">30</div></div>
+        <div class="config-item"><div class="label">CFG Scale</div><div class="value">5.5</div></div>
+        <div class="config-item"><div class="label">Sampler</div><div class="value">dpmpp_2m</div></div>
+        <div class="config-item"><div class="label">Scheduler</div><div class="value">karras</div></div>
+      </div>
+      <br>
+      <p>Para <strong>retratos verticais</strong> (corpo inteiro, stories), use <code>832 x 1216</code>.</p>
+    </div>
+
+    <!-- Step 5 -->
+    <div class="step">
+      <div class="step-num">5</div>
+      <h2>Colar o prompt da Malu</h2>
+      <p>Cole no bloco <strong>Positive Prompt</strong>:</p>
+      <div class="prompt-box">
+        <pre id="prompt-pos"><span class="string">portrait photo of a beautiful brazilian woman, 25 years old, tanned golden skin, long wavy dark brown hair with caramel highlights, honey brown eyes, full lips, warm natural smile, wearing white linen shirt slightly open, golden hour lighting, beach background bokeh, shot on Canon EOS R5 85mm f/1.4, professional photography, soft warm tones, 4k, photorealistic</span></pre>
+        <button class="copy-btn" onclick="copyText('prompt-pos')">copiar</button>
+      </div>
+      <p>Cole no bloco <strong>Negative Prompt</strong>:</p>
+      <div class="prompt-box">
+        <pre id="prompt-neg"><span class="comment">deformed, ugly, bad anatomy, bad hands, extra fingers, blurry, low quality, cartoon, anime, painting, watermark, text, logo, oversaturated, mutation, disfigured</span></pre>
+        <button class="copy-btn" onclick="copyText('prompt-neg')">copiar</button>
+      </div>
+    </div>
+
+    <!-- Step 6 -->
+    <div class="step">
+      <div class="step-num">6</div>
+      <h2>Gerar e salvar</h2>
+      <p>Clique <strong>Queue Prompt</strong> e aguarde ~20 segundos. A imagem aparece e salva automaticamente no Google Drive em <code>MaluMaris_Fotos</code>.</p>
+      <div class="alert alert-ok">
+        <span class="alert-icon">&#10003;</span>
+        <span><strong>Dica de ouro:</strong> Quando gostar de um rosto, anote o numero da <strong>seed</strong> no bloco KSampler. Use essa mesma seed e mude so a roupa/cenario no prompt para manter a Malu consistente em todas as fotos.</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function toggle(li) {
+      li.classList.toggle('done');
+    }
+    function copyText(id) {
+      const el = document.getElementById(id);
+      const text = el.textContent.trim();
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = el.parentElement.querySelector('.copy-btn');
+        btn.textContent = 'copiado!';
+        setTimeout(() => btn.textContent = 'copiar', 1500);
+      }).catch(() => {});
+    }
+  </script>
+</body>
+</html>
