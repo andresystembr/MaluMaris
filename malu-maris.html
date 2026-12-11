@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Malu Maris</title>
+  <meta name="claude:search" content="Link-in-bio landing page for Malu Maris, a Brazilian tropical lifestyle digital influencer. Features profile, social links, content categories and contact. Warm golden and ocean-toned design.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Tropical golden warmth — sand, sea, sunset */
+      --bg: #FDF6EE;
+      --bg-card: #FFFFFF;
+      --text: #2C1810;
+      --text-muted: #8B7355;
+      --accent: #C4784A;
+      --accent-soft: #E8B48A;
+      --ocean: #3B7A8C;
+      --ocean-soft: #A8D4DC;
+      --sand: #E8D5B7;
+      --sand-deep: #D4B896;
+      --coral: #D4756A;
+      --shadow: rgba(44, 24, 16, 0.08);
+      --shadow-lg: rgba(44, 24, 16, 0.12);
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Inter', system-ui, sans-serif;
+      color-scheme: light;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #1A1210;
+        --bg-card: #2A1F1A;
+        --text: #F0E6DA;
+        --text-muted: #A89880;
+        --accent: #D4906A;
+        --accent-soft: #6B4A30;
+        --ocean: #5AABB8;
+        --ocean-soft: #2A4A52;
+        --sand: #3D3228;
+        --sand-deep: #4A3D30;
+        --coral: #E08878;
+        --shadow: rgba(0, 0, 0, 0.2);
+        --shadow-lg: rgba(0, 0, 0, 0.3);
+        color-scheme: dark;
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #1A1210;
+      --bg-card: #2A1F1A;
+      --text: #F0E6DA;
+      --text-muted: #A89880;
+      --accent: #D4906A;
+      --accent-soft: #6B4A30;
+      --ocean: #5AABB8;
+      --ocean-soft: #2A4A52;
+      --sand: #3D3228;
+      --sand-deep: #4A3D30;
+      --coral: #E08878;
+      --shadow: rgba(0, 0, 0, 0.2);
+      --shadow-lg: rgba(0, 0, 0, 0.3);
+      color-scheme: dark;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html, body {
+      height: 100%;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 24px 16px 48px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 420px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+    }
+
+    /* Hero / Profile */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      text-align: center;
+      width: 100%;
+    }
+
+    .avatar-ring {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, var(--accent), var(--coral), var(--ocean));
+    }
+
+    .avatar {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: var(--sand);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border: 3px solid var(--bg);
+    }
+
+    .avatar svg {
+      width: 64px;
+      height: 64px;
+      opacity: 0.5;
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      line-height: 1.1;
+    }
+
+    .hero .handle {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      letter-spacing: 0.03em;
+    }
+
+    .hero .bio {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      max-width: 320px;
+    }
+
+    .hero .bio em {
+      font-family: var(--font-display);
+      font-style: italic;
+      color: var(--accent);
+      font-size: 1rem;
+    }
+
+    /* Stats */
+    .stats {
+      display: flex;
+      gap: 32px;
+      padding: 16px 0;
+    }
+
+    .stat {
+      text-align: center;
+    }
+
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Divider */
+    .divider {
+      width: 48px;
+      height: 1px;
+      background: var(--sand-deep);
+    }
+
+    /* Content Cards */
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      align-self: flex-start;
+      padding-left: 4px;
+    }
+
+    .content-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .content-card {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      aspect-ratio: 1;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .content-card:hover {
+      transform: scale(1.02);
+    }
+
+    .content-card-bg {
+      position: absolute;
+      inset: 0;
+    }
+
+    .content-card:nth-child(1) .content-card-bg {
+      background: linear-gradient(135deg, var(--accent), var(--coral));
+    }
+    .content-card:nth-child(2) .content-card-bg {
+      background: linear-gradient(135deg, var(--ocean), var(--ocean-soft));
+    }
+    .content-card:nth-child(3) .content-card-bg {
+      background: linear-gradient(135deg, var(--sand-deep), var(--accent-soft));
+    }
+    .content-card:nth-child(4) .content-card-bg {
+      background: linear-gradient(135deg, var(--coral), var(--accent));
+    }
+
+    .content-card-inner {
+      position: relative;
+      z-index: 1;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 16px;
+      color: #fff;
+    }
+
+    .content-card-icon {
+      font-size: 1.6rem;
+      margin-bottom: 8px;
+    }
+
+    .content-card-title {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    .content-card-desc {
+      font-size: 0.72rem;
+      opacity: 0.85;
+      margin-top: 4px;
+      line-height: 1.4;
+    }
+
+    /* Links */
+    .links {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .link-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      padding: 14px 20px;
+      border-radius: 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--sand);
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: all 0.2s ease;
+      box-shadow: 0 1px 3px var(--shadow);
+    }
+
+    .link-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px var(--shadow-lg);
+      border-color: var(--accent-soft);
+    }
+
+    .link-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .link-icon svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .link-icon.ig { background: linear-gradient(135deg, #F58529, #DD2A7B, #8134AF); }
+    .link-icon.tt { background: #010101; }
+    .link-icon.tw { background: var(--text); }
+    .link-icon.ex { background: linear-gradient(135deg, var(--accent), var(--coral)); }
+
+    .link-icon svg path { fill: #fff; }
+
+    .link-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .link-text span:first-child {
+      font-weight: 600;
+      font-size: 0.88rem;
+    }
+
+    .link-text span:last-child {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+
+    .link-arrow {
+      margin-left: auto;
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    /* Location tag */
+    .location {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      padding: 6px 14px;
+      border-radius: 20px;
+      background: var(--sand);
+    }
+
+    .location svg {
+      width: 12px;
+      height: 12px;
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding-top: 8px;
+    }
+
+    .footer p {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .footer .collab {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 16px;
+      padding: 10px 20px;
+      border-radius: 24px;
+      background: var(--accent);
+      color: #fff;
+      font-family: var(--font-body);
+      font-style: normal;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: none;
+      letter-spacing: 0.03em;
+      transition: all 0.2s ease;
+      cursor: pointer;
+      border: none;
+    }
+
+    .footer .collab:hover {
+      background: var(--coral);
+      transform: translateY(-1px);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- Profile -->
+    <div class="hero">
+      <div class="avatar-ring">
+        <div class="avatar">
+          <svg viewBox="0 0 64 64" fill="none">
+            <circle cx="32" cy="24" r="12" stroke="currentColor" stroke-width="2"/>
+            <path d="M12 56c0-11 9-20 20-20s20 9 20 20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+      <h1>Malu Maris</h1>
+      <span class="handle">@malumaris</span>
+      <p class="bio">
+        <em>Sal na pele, sol na alma.</em><br>
+        Lifestyle tropical, moda praia e aquele bronze dourado.
+        Vivendo entre o Rio e o mundo.
+      </p>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-num">12.4K</div>
+        <div class="stat-label">Seguidores</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">847</div>
+        <div class="stat-label">Posts</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">4.8%</div>
+        <div class="stat-label">Engajamento</div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Location -->
+    <div class="location">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
+        <circle cx="12" cy="9" r="2.5"/>
+      </svg>
+      Rio de Janeiro, Brasil
+    </div>
+
+    <!-- Content Categories -->
+    <span class="section-title">Universo Malu</span>
+    <div class="content-grid">
+      <div class="content-card">
+        <div class="content-card-bg"></div>
+        <div class="content-card-inner">
+          <div class="content-card-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+          </div>
+          <div class="content-card-title">Viagens</div>
+          <div class="content-card-desc">Destinos paradisíacos</div>
+        </div>
+      </div>
+      <div class="content-card">
+        <div class="content-card-bg"></div>
+        <div class="content-card-inner">
+          <div class="content-card-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+          </div>
+          <div class="content-card-title">Lifestyle</div>
+          <div class="content-card-desc">Rotina & bem-estar</div>
+        </div>
+      </div>
+      <div class="content-card">
+        <div class="content-card-bg"></div>
+        <div class="content-card-inner">
+          <div class="content-card-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18M16 10a4 4 0 01-8 0"/></svg>
+          </div>
+          <div class="content-card-title">Moda</div>
+          <div class="content-card-desc">Beachwear & looks</div>
+        </div>
+      </div>
+      <div class="content-card">
+        <div class="content-card-bg"></div>
+        <div class="content-card-inner">
+          <div class="content-card-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          </div>
+          <div class="content-card-title">Ensaios</div>
+          <div class="content-card-desc">Conteúdo exclusivo</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Links -->
+    <span class="section-title">Me encontre</span>
+    <div class="links">
+      <a href="#" class="link-btn">
+        <div class="link-icon ig">
+          <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+        </div>
+        <div class="link-text">
+          <span>Instagram</span>
+          <span>Fotos, reels & stories diários</span>
+        </div>
+        <span class="link-arrow">&rsaquo;</span>
+      </a>
+
+      <a href="#" class="link-btn">
+        <div class="link-icon tt">
+          <svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.34-6.34V9.4a8.16 8.16 0 004.76 1.52v-3.4a4.85 4.85 0 01-1-.83z"/></svg>
+        </div>
+        <div class="link-text">
+          <span>TikTok</span>
+          <span>Trends, danças & bastidores</span>
+        </div>
+        <span class="link-arrow">&rsaquo;</span>
+      </a>
+
+      <a href="#" class="link-btn">
+        <div class="link-icon tw">
+          <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </div>
+        <div class="link-text">
+          <span>X / Twitter</span>
+          <span>Pensamentos & interações</span>
+        </div>
+        <span class="link-arrow">&rsaquo;</span>
+      </a>
+
+      <a href="#" class="link-btn">
+        <div class="link-icon ex">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <div class="link-text">
+          <span>Conteúdo Exclusivo</span>
+          <span>Para assinantes VIP</span>
+        </div>
+        <span class="link-arrow">&rsaquo;</span>
+      </a>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+      <p>"A vida é curta demais pra não viver perto do mar."</p>
+      <button class="collab" onclick="handleCollab()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        Parcerias & Collabs
+      </button>
+    </div>
+
+  </div>
+
+  <script>
+    function handleCollab() {
+      const email = 'contato@malumaris.com';
+      const btn = document.querySelector('.collab');
+      navigator.clipboard.writeText(email).then(() => {
+        const original = btn.innerHTML;
+        btn.innerHTML = '&#10003; Email copiado!';
+        btn.style.background = 'var(--ocean)';
+        setTimeout(() => {
+          btn.innerHTML = original;
+          btn.style.background = '';
+        }, 2000);
+      }).catch(() => {
+        const original = btn.innerHTML;
+        btn.textContent = email;
+        setTimeout(() => {
+          btn.innerHTML = original;
+        }, 3000);
+      });
+    }
+  </script>
+</body>
+</html>
