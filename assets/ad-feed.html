@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { width: 1080px; height: 1080px; overflow: hidden; font-family: 'Segoe UI', Arial, sans-serif; background: #0b0e1a; }
+
+.container {
+  width: 1080px; height: 1080px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  position: relative;
+  background: radial-gradient(ellipse at 50% 30%, rgba(229,57,53,0.15), transparent 60%),
+              radial-gradient(ellipse at 20% 70%, rgba(30,136,229,0.12), transparent 50%),
+              radial-gradient(ellipse at 80% 70%, rgba(253,216,53,0.1), transparent 50%),
+              #0b0e1a;
+}
+
+.top-badge {
+  position: absolute; top: 60px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 50px; padding: 12px 32px;
+  font-size: 22px; color: rgba(255,255,255,0.7);
+  letter-spacing: 3px; text-transform: uppercase;
+}
+
+.main-question {
+  font-size: 72px; font-weight: 800; text-align: center;
+  line-height: 1.15; margin-top: 40px;
+  color: #fff;
+}
+
+.main-question .highlight {
+  background: linear-gradient(90deg, #e53935, #fdd835, #1e88e5, #9e9e9e);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.spectrum-bar {
+  display: flex; gap: 8px; margin: 50px 0 40px;
+  height: 80px; width: 700px;
+}
+
+.bar { flex: 1; border-radius: 12px; position: relative; overflow: hidden; }
+.bar-esq { background: linear-gradient(180deg, #e53935, #c62828); }
+.bar-cen { background: linear-gradient(180deg, #fdd835, #f9a825); }
+.bar-dir { background: linear-gradient(180deg, #1e88e5, #1565c0); }
+.bar-nul { background: linear-gradient(180deg, #9e9e9e, #616161); }
+
+.bar span {
+  position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%);
+  font-size: 14px; font-weight: 700; letter-spacing: 1px;
+  color: rgba(255,255,255,0.9); text-transform: uppercase;
+}
+.bar-cen span { color: rgba(0,0,0,0.6); }
+
+.bar .votes {
+  position: absolute; top: 8px; left: 50%; transform: translateX(-50%);
+  font-size: 24px; font-weight: 800; color: rgba(255,255,255,0.95);
+}
+.bar-cen .votes { color: rgba(0,0,0,0.6); }
+
+.value-prop {
+  display: flex; align-items: center; gap: 20px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 20px; padding: 20px 40px;
+  margin-bottom: 40px;
+}
+
+.pix-icon {
+  width: 50px; height: 50px; background: #32BCAD;
+  border-radius: 10px; display: flex; align-items: center; justify-content: center;
+  font-size: 28px; font-weight: 800; color: #fff;
+}
+
+.value-text { font-size: 28px; color: #fff; font-weight: 600; }
+.value-text strong {
+  background: linear-gradient(90deg, #e53935, #fdd835, #1e88e5);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+
+.cta-btn {
+  background: linear-gradient(135deg, #e53935, #fdd835, #1e88e5);
+  background-size: 200% 200%;
+  border-radius: 60px; padding: 24px 70px;
+  font-size: 32px; font-weight: 800; color: #fff;
+  text-transform: uppercase; letter-spacing: 3px;
+  box-shadow: 0 8px 40px rgba(229,57,53,0.3), 0 8px 40px rgba(30,136,229,0.3);
+}
+
+.url {
+  position: absolute; bottom: 50px;
+  font-size: 24px; color: rgba(255,255,255,0.4); letter-spacing: 2px;
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="top-badge">Votação Nacional</div>
+
+  <div class="main-question">
+    Qual é o <span class="highlight">seu lado</span><br>no espectro?
+  </div>
+
+  <div class="spectrum-bar">
+    <div class="bar bar-esq"><div class="votes">?</div><span>Esquerda</span></div>
+    <div class="bar bar-cen"><div class="votes">?</div><span>Centro</span></div>
+    <div class="bar bar-dir"><div class="votes">?</div><span>Direita</span></div>
+    <div class="bar bar-nul"><div class="votes">?</div><span>Nulo</span></div>
+  </div>
+
+  <div class="value-prop">
+    <div class="pix-icon">₱</div>
+    <div class="value-text">Cada <strong>R$1</strong> via Pix = <strong>1 voto</strong></div>
+  </div>
+
+  <div class="cta-btn">Vote Agora</div>
+
+  <div class="url">seuvoto.digital</div>
+</div>
+</body>
+</html>

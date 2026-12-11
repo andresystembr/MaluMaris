@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { width: 1080px; height: 1920px; overflow: hidden; font-family: 'Segoe UI', Arial, sans-serif; background: #0b0e1a; }
+
+.container {
+  width: 1080px; height: 1920px;
+  display: flex; flex-direction: column; align-items: center;
+  position: relative;
+  background: radial-gradient(ellipse at 50% 20%, rgba(229,57,53,0.18), transparent 50%),
+              radial-gradient(ellipse at 30% 60%, rgba(30,136,229,0.12), transparent 40%),
+              radial-gradient(ellipse at 70% 80%, rgba(253,216,53,0.1), transparent 40%),
+              #0b0e1a;
+}
+
+.urgency-banner {
+  margin-top: 120px;
+  background: linear-gradient(90deg, #e53935, #fdd835, #1e88e5, #9e9e9e);
+  border-radius: 50px; padding: 4px;
+}
+.urgency-inner {
+  background: #0b0e1a;
+  border-radius: 48px; padding: 14px 40px;
+  font-size: 22px; font-weight: 700; color: rgba(255,255,255,0.8);
+  letter-spacing: 4px; text-transform: uppercase;
+}
+
+.hook {
+  margin-top: 80px;
+  font-size: 80px; font-weight: 900; color: #fff;
+  text-align: center; line-height: 1.1;
+  padding: 0 60px;
+}
+
+.hook .colored {
+  background: linear-gradient(90deg, #e53935, #fdd835, #1e88e5, #9e9e9e);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+
+.bars-section {
+  margin-top: 70px;
+  display: flex; gap: 20px; height: 320px; width: 740px;
+}
+
+.bar {
+  flex: 1; border-radius: 16px; position: relative; overflow: hidden;
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+  padding-bottom: 20px;
+}
+.bar-esq { background: linear-gradient(180deg, #e53935, #c62828); }
+.bar-cen { background: linear-gradient(180deg, #fdd835, #f9a825); }
+.bar-dir { background: linear-gradient(180deg, #1e88e5, #1565c0); }
+.bar-nul { background: linear-gradient(180deg, #9e9e9e, #616161); }
+
+.bar .label {
+  writing-mode: vertical-rl; transform: rotate(180deg);
+  font-size: 20px; font-weight: 800; letter-spacing: 2px;
+  color: rgba(255,255,255,0.9); text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.bar-cen .label { color: rgba(0,0,0,0.6); }
+
+.bar .question-mark {
+  font-size: 60px; font-weight: 900;
+  color: rgba(255,255,255,0.3); position: absolute; top: 30px;
+}
+.bar-cen .question-mark { color: rgba(0,0,0,0.2); }
+
+.steps {
+  margin-top: 60px; width: 800px;
+  display: flex; flex-direction: column; gap: 20px;
+}
+
+.step {
+  display: flex; align-items: center; gap: 24px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 20px; padding: 20px 30px;
+}
+
+.step-num {
+  width: 50px; height: 50px; border-radius: 50%;
+  background: linear-gradient(135deg, #e53935, #1e88e5);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px; font-weight: 800; color: #fff; flex-shrink: 0;
+}
+
+.step-text { font-size: 26px; color: rgba(255,255,255,0.85); font-weight: 500; }
+.step-text strong { color: #fff; font-weight: 700; }
+
+.cta-area {
+  margin-top: 60px; display: flex; flex-direction: column; align-items: center; gap: 20px;
+}
+
+.cta-btn {
+  background: linear-gradient(135deg, #e53935, #fdd835, #1e88e5);
+  background-size: 200% 200%;
+  border-radius: 60px; padding: 28px 80px;
+  font-size: 36px; font-weight: 900; color: #fff;
+  text-transform: uppercase; letter-spacing: 4px;
+  box-shadow: 0 10px 50px rgba(229,57,53,0.3), 0 10px 50px rgba(30,136,229,0.3);
+}
+
+.cta-sub {
+  font-size: 24px; color: rgba(255,255,255,0.4);
+  letter-spacing: 2px;
+}
+
+.swipe-up {
+  position: absolute; bottom: 100px;
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+}
+
+.swipe-arrow {
+  font-size: 40px; color: rgba(255,255,255,0.5);
+  animation: bounce 1.5s infinite;
+}
+
+.swipe-text {
+  font-size: 20px; color: rgba(255,255,255,0.4);
+  text-transform: uppercase; letter-spacing: 3px;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="urgency-banner">
+    <div class="urgency-inner">A batalha começou</div>
+  </div>
+
+  <div class="hook">
+    De que <span class="colored">lado</span><br>você está?
+  </div>
+
+  <div class="bars-section">
+    <div class="bar bar-esq">
+      <div class="question-mark">?</div>
+      <span class="label">Esquerda</span>
+    </div>
+    <div class="bar bar-cen">
+      <div class="question-mark">?</div>
+      <span class="label">Centro</span>
+    </div>
+    <div class="bar bar-dir">
+      <div class="question-mark">?</div>
+      <span class="label">Direita</span>
+    </div>
+    <div class="bar bar-nul">
+      <div class="question-mark">?</div>
+      <span class="label">Nulo</span>
+    </div>
+  </div>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-text"><strong>Escolha</strong> seu espectro</div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-text"><strong>Doe via Pix</strong> — cada R$1 = 1 voto</div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-text"><strong>Veja ao vivo</strong> quem domina</div>
+    </div>
+  </div>
+
+  <div class="cta-area">
+    <div class="cta-btn">Vote Agora</div>
+    <div class="cta-sub">seuvoto.digital</div>
+  </div>
+
+  <div class="swipe-up">
+    <div class="swipe-arrow">⌃</div>
+    <div class="swipe-text">Arraste para cima</div>
+  </div>
+</div>
+</body>
+</html>
