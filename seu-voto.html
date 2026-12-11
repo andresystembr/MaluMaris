@@ -368,6 +368,64 @@
         }
         .btn-close-success:hover { background: rgba(76,175,80,0.25); }
 
+        /* ========== CTA BUTTON ========== */
+        .cta-section {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+        .cta-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 44px;
+            border: none;
+            border-radius: 60px;
+            font-size: 1.15rem;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: #fff;
+            background: linear-gradient(135deg, #6c63ff, #3f51b5, #1e88e5);
+            background-size: 200% 200%;
+            animation: ctaGlow 3s ease infinite;
+            cursor: pointer;
+            box-shadow: 0 4px 24px rgba(108,99,255,0.3), 0 0 60px rgba(108,99,255,0.08);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .cta-btn::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 60%);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .cta-btn:hover::before { opacity: 1; }
+        .cta-btn:hover {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 8px 32px rgba(108,99,255,0.4), 0 0 80px rgba(108,99,255,0.12);
+        }
+        .cta-btn:active { transform: translateY(0) scale(0.98); }
+        .cta-btn .cta-arrow {
+            font-size: 1.3rem;
+            animation: bounceDown 1.5s ease infinite;
+        }
+        @keyframes ctaGlow {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        @keyframes bounceDown {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(4px); }
+        }
+
+        @media (max-width: 768px) {
+            .cta-btn { padding: 14px 36px; font-size: 1rem; }
+        }
+
         footer {
             text-align: center; padding: 24px 0; color: #3a3e5a; font-size: 0.75rem;
             font-weight: 500;
@@ -401,6 +459,13 @@
         <p class="spectrum-desc" id="spectrum-desc">Doe para aumentar o poder do seu lado</p>
     </div>
 
+    <!-- CTA -->
+    <div class="cta-section">
+        <button class="cta-btn" onclick="document.getElementById('vote-panel').scrollIntoView({behavior:'smooth',block:'center'})">
+            Vote agora <span class="cta-arrow">&#x2193;</span>
+        </button>
+    </div>
+
     <!-- 2 Paineis -->
     <div class="main-grid">
 
@@ -421,7 +486,7 @@
         </div>
 
         <!-- Painel Votação -->
-        <div class="panel">
+        <div class="panel" id="vote-panel">
             <div class="panel-title">Escolha seu voto</div>
             <div class="vote-grid">
                 <div class="vote-card esquerda" onclick="selectVote('esquerda')">
@@ -513,7 +578,7 @@
 <script>
 const API_URL = location.origin + '/api/create-vote-payment';
 const CHECK_URL = location.origin + '/api/check-payment';
-const STORAGE_KEY = 'seu-voto-data';
+const STORAGE_KEY = 'seu-voto-data-v2';
 let selectedOption = null;
 let pixPollingTimer = null;
 
