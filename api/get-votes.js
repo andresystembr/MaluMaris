@@ -22,7 +22,9 @@ function stripeGet(path, secretKey) {
 
 const ALLOWED_ORIGINS = [
   'https://seu-voto-one.vercel.app',
-  'https://seuvoto.app'
+  'https://seuvoto.app',
+  'https://seuvoto.digital',
+  'https://www.seuvoto.digital'
 ];
 
 function getAllowedOrigin(req) {

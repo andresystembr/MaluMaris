@@ -54,7 +54,9 @@ function stripeRequest(method, path, params, secretKey) {
 
 const ALLOWED_ORIGINS = [
   'https://seu-voto-one.vercel.app',
-  'https://seuvoto.app'
+  'https://seuvoto.app',
+  'https://seuvoto.digital',
+  'https://www.seuvoto.digital'
 ];
 
 function getAllowedOrigin(req) {
@@ -82,9 +84,6 @@ module.exports = async function handler(req, res) {
   const numAmount = Number(amount);
   if (!amount || isNaN(numAmount) || numAmount < 1) {
     return res.status(400).json({ error: 'Valor mínimo de R$ 1,00' });
-  }
-  if (numAmount > 50000) {
-    return res.status(400).json({ error: 'Valor máximo de R$ 50.000,00' });
   }
   if (!vote || !validVotes.includes(vote)) {
     return res.status(400).json({ error: 'Voto inválido' });
