@@ -45,7 +45,7 @@ module.exports = async function handler(req, res) {
     let startingAfter = null;
 
     while (hasMore) {
-      let path = '/payment_intents?status=succeeded&limit=100';
+      let path = '/payment_intents?limit=100';
       if (startingAfter) path += '&starting_after=' + startingAfter;
 
       const result = await stripeGet(path, secretKey);
@@ -56,6 +56,8 @@ module.exports = async function handler(req, res) {
 
       if (result.data && result.data.length > 0) {
         for (const pi of result.data) {
+          if (pi.status !== 'succeeded') continue;
+
           const vote = pi.metadata && pi.metadata.vote;
           const amount = pi.metadata && pi.metadata.amount;
 
