@@ -3,7 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Seu Voto</title>
+    <title>Seu Voto — O poder do voto medido por quem põe a mão no bolso</title>
+    <meta name="description" content="Escolha seu lado político, doe via Pix e faça seu espectro dominar. Esquerda, Centro, Direita ou Nulo — quem doa mais, manda mais.">
+    <meta name="theme-color" content="#0b0e1a">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+    <!-- Open Graph (WhatsApp, Facebook, LinkedIn) -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Seu Voto — Doe para votar. O dinheiro fala.">
+    <meta property="og:description" content="Escolha seu lado político, doe via Pix e faça seu espectro dominar. O poder do voto medido por quem põe a mão no bolso.">
+    <meta property="og:url" content="https://seu-voto-one.vercel.app">
+    <meta property="og:site_name" content="Seu Voto">
+    <meta property="og:locale" content="pt_BR">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Seu Voto — Doe para votar. O dinheiro fala.">
+    <meta name="twitter:description" content="Escolha seu lado político, doe via Pix e faça seu espectro dominar.">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <style>
@@ -393,6 +410,22 @@
         }
         .btn-close-success:hover { background: rgba(76,175,80,0.25); }
 
+        /* Botoes de compartilhar */
+        .share-section { margin: 18px 0 6px; }
+        .share-label { font-size: 0.75rem; color: #7cb880; margin-bottom: 10px; font-weight: 600; }
+        .share-buttons { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+        .share-btn {
+            padding: 10px 16px; border-radius: 10px; border: none;
+            font-size: 0.8rem; font-weight: 700; cursor: pointer;
+            display: inline-flex; align-items: center; gap: 6px;
+            transition: all 0.2s; text-decoration: none; color: #fff;
+        }
+        .share-btn:hover { transform: translateY(-2px); }
+        .share-whatsapp { background: #25D366; }
+        .share-twitter { background: #1DA1F2; }
+        .share-copy-link { background: rgba(255,255,255,0.1); color: #aaa; border: 1px solid rgba(255,255,255,0.1); }
+        .share-copy-link.copied { background: rgba(76,175,80,0.2); color: #66bb6a; border-color: rgba(76,175,80,0.3); }
+
         /* ========== CTA BUTTON ========== */
         .cta-section {
             text-align: center;
@@ -548,7 +581,7 @@
             <label>Valor da doação (R$)</label>
             <div class="donation-input-wrapper">
                 <span class="currency">R$</span>
-                <input type="text" id="donation-amount" placeholder="0,00" inputmode="decimal">
+                <input type="text" id="donation-amount" placeholder="Mínimo R$ 1,00" inputmode="decimal">
             </div>
         </div>
 
@@ -586,6 +619,14 @@
         <div class="success-icon">&#x2705;</div>
         <h2>Voto registrado!</h2>
         <p id="success-message">Obrigado pela sua doação</p>
+        <div class="share-section">
+            <p class="share-label">Eu votei! Vamos juntos dominar</p>
+            <div class="share-buttons">
+                <a class="share-btn share-whatsapp" id="share-whatsapp" href="#" target="_blank" rel="noopener">WhatsApp</a>
+                <a class="share-btn share-twitter" id="share-twitter" href="#" target="_blank" rel="noopener">Twitter / X</a>
+                <button class="share-btn share-copy-link" onclick="copyShareLink()">Copiar link</button>
+            </div>
+        </div>
         <button class="btn-close-success" onclick="closeSuccess()">Fechar</button>
     </div>
 </div>
@@ -732,7 +773,7 @@ function getAmount() {
 }
 
 function validateAmount() {
-    document.getElementById('btn-pix').disabled = !(getAmount() > 0);
+    document.getElementById('btn-pix').disabled = !(getAmount() >= 1);
 }
 
 document.getElementById('donation-amount').addEventListener('input', validateAmount);
@@ -740,7 +781,7 @@ document.getElementById('donation-amount').addEventListener('input', validateAmo
 async function payPix() {
     if (!selectedOption) return;
     const amount = getAmount();
-    if (amount <= 0) return;
+    if (amount < 1) { alert('Valor mínimo de R$ 1,00'); return; }
 
     const btn = document.getElementById('btn-pix');
     btn.disabled = true;
@@ -839,9 +880,27 @@ function registerVote(vote, amount) {
 function showSuccess(vote, amount) {
     document.getElementById('success-message').textContent =
         'Obrigado pela sua doação de ' + formatMoney(amount) + '. Seu voto em "' + optionNames[vote] + '" foi registrado!';
+
+    const shareText = 'Eu votei! Vamos juntos dominar o espectro político. Doe e faça seu lado vencer!';
+    const shareUrl = 'https://seu-voto-one.vercel.app';
+
+    document.getElementById('share-whatsapp').href =
+        'https://api.whatsapp.com/send?text=' + encodeURIComponent(shareText + ' ' + shareUrl);
+    document.getElementById('share-twitter').href =
+        'https://twitter.com/intent/tweet?text=' + encodeURIComponent(shareText) + '&url=' + encodeURIComponent(shareUrl);
+
     document.getElementById('success-modal').classList.add('active');
     document.querySelectorAll('.vote-card').forEach(c => c.classList.remove('selected'));
     selectedOption = null;
+}
+
+function copyShareLink() {
+    navigator.clipboard.writeText('Eu votei! Vamos juntos dominar. https://seu-voto-one.vercel.app').then(() => {
+        const btn = document.querySelector('.share-copy-link');
+        btn.textContent = 'Copiado!';
+        btn.classList.add('copied');
+        setTimeout(() => { btn.textContent = 'Copiar link'; btn.classList.remove('copied'); }, 3000);
+    });
 }
 
 function closeSuccess() { document.getElementById('success-modal').classList.remove('active'); }
