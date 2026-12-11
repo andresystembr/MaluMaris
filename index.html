@@ -498,16 +498,6 @@
         <div class="panel">
             <div class="panel-title">Ranking de poder</div>
             <div class="ranking-list" id="ranking-list"></div>
-            <div class="ranking-totals">
-                <div class="t-item">
-                    <div class="t-value" id="total-votes">0</div>
-                    <div class="t-label">Votos</div>
-                </div>
-                <div class="t-item">
-                    <div class="t-value" id="total-donated">R$ 0</div>
-                    <div class="t-label">Total doado</div>
-                </div>
-            </div>
         </div>
 
         <!-- Painel Votação -->
@@ -642,8 +632,6 @@ function updateUI() {
         totalAmount += data[opt].amount;
     });
 
-    document.getElementById('total-votes').textContent = totalVotes;
-    document.getElementById('total-donated').textContent = formatMoney(totalAmount);
 
     // Spectrum bar — based on amount (power)
     OPTIONS.forEach(opt => {
