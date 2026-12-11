@@ -28,6 +28,31 @@
             pointer-events: none; z-index: 0;
         }
 
+        /* Brilho sutil do lider */
+        body::after {
+            content: '';
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 0;
+            opacity: 0;
+            transition: opacity 1.5s ease, background 2s ease;
+        }
+        body.glow-esquerda::after {
+            background: radial-gradient(ellipse 120% 60% at 50% 80%, rgba(229,57,53,0.045) 0%, transparent 70%);
+            opacity: 1;
+        }
+        body.glow-centro::after {
+            background: radial-gradient(ellipse 120% 60% at 50% 80%, rgba(253,216,53,0.035) 0%, transparent 70%);
+            opacity: 1;
+        }
+        body.glow-direita::after {
+            background: radial-gradient(ellipse 120% 60% at 50% 80%, rgba(30,136,229,0.045) 0%, transparent 70%);
+            opacity: 1;
+        }
+        body.glow-nulo::after {
+            background: radial-gradient(ellipse 120% 60% at 50% 80%, rgba(117,117,117,0.035) 0%, transparent 70%);
+            opacity: 1;
+        }
+
         .page { position: relative; z-index: 1; }
 
         .container { max-width: 1100px; margin: 0 auto; padding: 20px; }
@@ -630,6 +655,21 @@ function updateUI() {
         const leaderPct = (data[sorted[0]].amount / totalAmount * 100).toFixed(1);
         document.getElementById('spectrum-desc').innerHTML =
             '<strong>' + leaderName + '</strong> domina o espectro com ' + leaderPct + '% do poder total';
+    }
+
+    // Brilho sutil de fundo baseado no lider
+    const leaderGlowColors = {
+        esquerda: 'radial-gradient(ellipse 120% 60% at 50% 80%, rgba(229,57,53,0.04) 0%, transparent 70%)',
+        centro:   'radial-gradient(ellipse 120% 60% at 50% 80%, rgba(253,216,53,0.03) 0%, transparent 70%)',
+        direita:  'radial-gradient(ellipse 120% 60% at 50% 80%, rgba(30,136,229,0.04) 0%, transparent 70%)',
+        nulo:     'radial-gradient(ellipse 120% 60% at 50% 80%, rgba(117,117,117,0.03) 0%, transparent 70%)'
+    };
+    if (totalAmount > 0) {
+        const leaderOpt = [...OPTIONS].sort((a, b) => data[b].amount - data[a].amount)[0];
+        document.body.style.setProperty('--leader-glow', leaderGlowColors[leaderOpt]);
+        const afterEl = document.body;
+        afterEl.classList.remove('glow-esquerda', 'glow-centro', 'glow-direita', 'glow-nulo');
+        afterEl.classList.add('glow-' + leaderOpt);
     }
 
     // Ranking — sorted by amount (power)
