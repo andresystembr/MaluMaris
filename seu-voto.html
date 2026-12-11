@@ -603,7 +603,7 @@
 <script>
 const API_URL = location.origin + '/api/create-vote-payment';
 const CHECK_URL = location.origin + '/api/check-payment';
-const STORAGE_KEY = 'seu-voto-data-v2';
+const VOTES_URL = location.origin + '/api/get-votes';
 let selectedOption = null;
 let pixPollingTimer = null;
 
@@ -611,25 +611,30 @@ const optionNames = { esquerda: 'Esquerda', centro: 'Centro', direita: 'Direita'
 const optionColors = { esquerda: '#ff5252', centro: '#ffee58', direita: '#42a5f5', nulo: '#9e9e9e' };
 const OPTIONS = ['esquerda', 'centro', 'direita', 'nulo'];
 
-function loadVotes() {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved) return JSON.parse(saved);
-    return {
-        esquerda: { votes: 0, amount: 0 },
-        centro:   { votes: 0, amount: 0 },
-        direita:  { votes: 0, amount: 0 },
-        nulo:     { votes: 0, amount: 0 }
-    };
-}
+let votesData = {
+    esquerda: { votes: 0, amount: 0 },
+    centro:   { votes: 0, amount: 0 },
+    direita:  { votes: 0, amount: 0 },
+    nulo:     { votes: 0, amount: 0 }
+};
 
-function saveVotes(data) { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); }
+async function fetchVotes() {
+    try {
+        const resp = await fetch(VOTES_URL);
+        const data = await resp.json();
+        if (data.esquerda !== undefined) {
+            votesData = data;
+            updateUI();
+        }
+    } catch (e) {}
+}
 
 function formatMoney(val) {
     return 'R$ ' + val.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 }
 
 function updateUI() {
-    const data = loadVotes();
+    const data = votesData;
     let totalVotes = 0, totalAmount = 0;
 
     OPTIONS.forEach(opt => {
@@ -837,11 +842,10 @@ function copyPix() {
 }
 
 function registerVote(vote, amount) {
-    const data = loadVotes();
-    data[vote].votes++;
-    data[vote].amount += amount;
-    saveVotes(data);
+    votesData[vote].votes++;
+    votesData[vote].amount += amount;
     updateUI();
+    fetchVotes();
 }
 
 function showSuccess(vote, amount) {
@@ -858,6 +862,8 @@ document.getElementById('donation-modal').addEventListener('click', function(e) 
 document.getElementById('success-modal').addEventListener('click', function(e) { if (e.target === this) closeSuccess(); });
 
 updateUI();
+fetchVotes();
+setInterval(fetchVotes, 30000);
 </script>
 </body>
 </html>
