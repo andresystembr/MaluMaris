@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { width: 1080px; height: 1080px; overflow: hidden; font-family: 'Segoe UI', Arial, sans-serif; background: #0b0e1a; }
+
+.container {
+  width: 1080px; height: 1080px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  position: relative;
+  background: radial-gradient(ellipse at 50% 20%, rgba(229,57,53,0.18), transparent 50%),
+              radial-gradient(ellipse at 30% 70%, rgba(30,136,229,0.12), transparent 40%),
+              radial-gradient(ellipse at 80% 60%, rgba(253,216,53,0.1), transparent 40%),
+              #0b0e1a;
+}
+
+.urgency-banner {
+  position: absolute; top: 50px;
+  background: linear-gradient(90deg, #e53935, #fdd835, #1e88e5, #9e9e9e);
+  border-radius: 50px; padding: 3px;
+}
+.urgency-inner {
+  background: #0b0e1a;
+  border-radius: 48px; padding: 10px 36px;
+  font-size: 20px; font-weight: 700; color: rgba(255,255,255,0.8);
+  letter-spacing: 4px; text-transform: uppercase;
+}
+
+.hook {
+  margin-top: -20px;
+  font-size: 68px; font-weight: 900; color: #fff;
+  text-align: center; line-height: 1.12;
+}
+
+.hook .colored {
+  background: linear-gradient(90deg, #e53935, #fdd835, #1e88e5, #9e9e9e);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+
+.bars-section {
+  margin-top: 36px;
+  display: flex; gap: 12px; height: 180px; width: 680px;
+}
+
+.bar {
+  flex: 1; border-radius: 14px; position: relative; overflow: hidden;
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+  padding-bottom: 14px;
+}
+.bar-esq { background: linear-gradient(180deg, #e53935, #c62828); }
+.bar-cen { background: linear-gradient(180deg, #fdd835, #f9a825); }
+.bar-dir { background: linear-gradient(180deg, #1e88e5, #1565c0); }
+.bar-nul { background: linear-gradient(180deg, #9e9e9e, #616161); }
+
+.bar .label {
+  writing-mode: vertical-rl; transform: rotate(180deg);
+  font-size: 15px; font-weight: 800; letter-spacing: 2px;
+  color: rgba(255,255,255,0.9); text-transform: uppercase;
+}
+.bar-cen .label { color: rgba(0,0,0,0.6); }
+
+.bar .question-mark {
+  font-size: 44px; font-weight: 900;
+  color: rgba(255,255,255,0.3); position: absolute; top: 16px;
+}
+.bar-cen .question-mark { color: rgba(0,0,0,0.2); }
+
+.steps {
+  margin-top: 30px; width: 680px;
+  display: flex; gap: 10px;
+}
+
+.step {
+  flex: 1;
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 14px; padding: 14px 10px;
+  text-align: center;
+}
+
+.step-num {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: linear-gradient(135deg, #e53935, #1e88e5);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; font-weight: 800; color: #fff;
+}
+
+.step-text { font-size: 18px; color: rgba(255,255,255,0.85); font-weight: 500; line-height: 1.3; }
+.step-text strong { color: #fff; font-weight: 700; }
+
+.cta-area {
+  margin-top: 30px; display: flex; flex-direction: column; align-items: center; gap: 12px;
+}
+
+.cta-btn {
+  background: linear-gradient(135deg, #e53935, #fdd835, #1e88e5);
+  background-size: 200% 200%;
+  border-radius: 60px; padding: 18px 64px;
+  font-size: 28px; font-weight: 900; color: #fff;
+  text-transform: uppercase; letter-spacing: 3px;
+  box-shadow: 0 8px 40px rgba(229,57,53,0.3), 0 8px 40px rgba(30,136,229,0.3);
+}
+
+.cta-sub {
+  font-size: 20px; color: rgba(255,255,255,0.4);
+  letter-spacing: 2px;
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="urgency-banner">
+    <div class="urgency-inner">A batalha começou</div>
+  </div>
+
+  <div class="hook">
+    De que <span class="colored">lado</span><br>você está?
+  </div>
+
+  <div class="bars-section">
+    <div class="bar bar-esq">
+      <div class="question-mark">?</div>
+      <span class="label">Esquerda</span>
+    </div>
+    <div class="bar bar-cen">
+      <div class="question-mark">?</div>
+      <span class="label">Centro</span>
+    </div>
+    <div class="bar bar-dir">
+      <div class="question-mark">?</div>
+      <span class="label">Direita</span>
+    </div>
+    <div class="bar bar-nul">
+      <div class="question-mark">?</div>
+      <span class="label">Nulo</span>
+    </div>
+  </div>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-text"><strong>Escolha</strong><br>seu espectro</div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-text"><strong>Doe via Pix</strong><br>R$1 = 1 voto</div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-text"><strong>Veja ao vivo</strong><br>quem domina</div>
+    </div>
+  </div>
+
+  <div class="cta-area">
+    <div class="cta-btn">Vote Agora</div>
+    <div class="cta-sub">seuvoto.digital</div>
+  </div>
+</div>
+</body>
+</html>
