@@ -356,6 +356,7 @@
             cursor: pointer; transition: all 0.2s;
         }
         .quick-amount:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.15); color: #fff; }
+        .quick-amount small { display: block; font-size: 0.6rem; font-weight: 400; color: #fdd835; margin-top: 2px; }
 
         .modal-buttons { display: flex; gap: 10px; }
         .btn {
@@ -576,7 +577,7 @@
 <div class="modal-overlay" id="donation-modal">
     <div class="modal">
         <h2>Confirme seu voto</h2>
-        <p class="modal-subtitle">Doe via Pix para registrar. Voto conta só após pagamento confirmado.</p>
+        <p class="modal-subtitle">Cada R$1 = 1 voto. Doe mais para votar mais. Voto conta só após pagamento confirmado.</p>
         <div class="selected-option" id="modal-selected-option">—</div>
 
         <div class="donation-input-group">
@@ -588,10 +589,10 @@
         </div>
 
         <div class="quick-amounts">
-            <button class="quick-amount" onclick="setAmount('5,00')">R$ 5</button>
-            <button class="quick-amount" onclick="setAmount('10,00')">R$ 10</button>
-            <button class="quick-amount" onclick="setAmount('25,00')">R$ 25</button>
-            <button class="quick-amount" onclick="setAmount('50,00')">R$ 50</button>
+            <button class="quick-amount" onclick="setAmount('5,00')">R$ 5 <small>5 votos</small></button>
+            <button class="quick-amount" onclick="setAmount('10,00')">R$ 10 <small>10 votos</small></button>
+            <button class="quick-amount" onclick="setAmount('25,00')">R$ 25 <small>25 votos</small></button>
+            <button class="quick-amount" onclick="setAmount('50,00')">R$ 50 <small>50 votos</small></button>
         </div>
 
         <div id="pay-buttons">
@@ -729,7 +730,7 @@ function updateUI() {
                     (isLeader ? ' <span class="leader-tag">Lider</span>' : '') +
                 '</div>' +
                 '<div class="rank-meta">' +
-                    '<span>' + d.votes + (d.votes === 1 ? ' doação' : ' doações') + '</span>' +
+                    '<span>' + d.votes + (d.votes === 1 ? ' voto' : ' votos') + '</span>' +
                 '</div>' +
                 '<div class="rank-bar"><div class="rank-bar-fill" style="width:' + pct + '%"></div></div>' +
             '</div>' +
@@ -875,15 +876,16 @@ function copyPix() {
 }
 
 function registerVote(vote, amount) {
-    votesData[vote].votes++;
+    votesData[vote].votes += Math.floor(amount);
     votesData[vote].amount += amount;
     updateUI();
     fetchVotes();
 }
 
 function showSuccess(vote, amount) {
+    var numVotos = Math.floor(amount);
     document.getElementById('success-message').textContent =
-        'Obrigado pela sua doação de ' + formatMoney(amount) + '. Seu voto em "' + optionNames[vote] + '" foi registrado!';
+        'Obrigado! Sua doação de ' + formatMoney(amount) + ' gerou ' + numVotos + (numVotos === 1 ? ' voto' : ' votos') + ' para "' + optionNames[vote] + '"!';
 
     const shareText = 'Eu votei! Vamos juntos dominar o espectro político. Doe e faça seu lado vencer!';
     const shareUrl = 'https://seuvoto.digital';

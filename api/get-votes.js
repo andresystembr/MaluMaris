@@ -77,8 +77,9 @@ module.exports = async function handler(req, res) {
           const amount = pi.metadata && pi.metadata.amount;
 
           if (vote && validVotes.includes(vote) && amount) {
-            totals[vote].votes++;
-            totals[vote].amount += parseFloat(amount);
+            const amountNum = parseFloat(amount);
+            totals[vote].votes += Math.floor(amountNum);
+            totals[vote].amount += amountNum;
           }
         }
         startingAfter = result.data[result.data.length - 1].id;
