@@ -4,347 +4,468 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Seu Voto</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #0a0a2e 0%, #1a1a4e 50%, #0a0a2e 100%);
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            background: #0b0e1a;
             min-height: 100vh;
             color: #fff;
             overflow-x: hidden;
         }
 
-        .container { max-width: 900px; margin: 0 auto; padding: 20px; }
+        /* Fundo animado */
+        body::before {
+            content: '';
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background:
+                radial-gradient(ellipse 80% 50% at 20% 40%, rgba(229,57,53,0.06) 0%, transparent 60%),
+                radial-gradient(ellipse 60% 40% at 80% 60%, rgba(30,136,229,0.06) 0%, transparent 60%),
+                radial-gradient(ellipse 50% 50% at 50% 20%, rgba(253,216,53,0.03) 0%, transparent 50%);
+            pointer-events: none; z-index: 0;
+        }
 
-        header { text-align: center; padding: 40px 0 30px; }
+        .page { position: relative; z-index: 1; }
+
+        .container { max-width: 1100px; margin: 0 auto; padding: 20px; }
+
+        /* Header */
+        header { text-align: center; padding: 36px 0 32px; }
         header h1 {
-            font-size: 2.8rem; font-weight: 800; letter-spacing: 2px;
-            background: linear-gradient(90deg, #fff, #c0c0ff);
+            font-size: 3rem; font-weight: 900; letter-spacing: 3px;
+            background: linear-gradient(135deg, #fff 0%, #a0a0ff 50%, #fff 100%);
+            background-size: 200% auto;
             -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+            animation: shimmer 4s linear infinite;
         }
-        header p { margin-top: 10px; font-size: 1.1rem; color: #a0a0d0; }
+        @keyframes shimmer {
+            to { background-position: 200% center; }
+        }
+        header .subtitle {
+            margin-top: 8px; font-size: 1rem; color: #6b7094;
+            font-weight: 500; letter-spacing: 0.5px;
+        }
+        header .power-msg {
+            margin-top: 14px; font-size: 0.85rem; color: #505578;
+            max-width: 500px; margin-left: auto; margin-right: auto; line-height: 1.5;
+        }
 
-        /* Resultados */
-        .results-bar {
-            background: rgba(255,255,255,0.05); border-radius: 16px; padding: 24px;
-            margin-bottom: 30px; backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.08);
+        /* Layout 2 colunas */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 28px;
         }
-        .results-bar h2 {
-            font-size: 1.1rem; color: #a0a0d0; margin-bottom: 16px;
-            text-transform: uppercase; letter-spacing: 1px;
-        }
-        .results-summary {
-            display: flex; justify-content: center; gap: 32px; margin-top: 16px; flex-wrap: wrap;
-        }
-        .results-summary .stat { text-align: center; }
-        .results-summary .stat-value { font-size: 1.3rem; font-weight: 700; color: #fff; }
-        .results-summary .stat-label { font-size: 0.8rem; color: #8080b0; margin-top: 2px; }
 
-        .bar-group { margin-bottom: 14px; }
-        .bar-info {
-            display: flex; justify-content: space-between; align-items: center;
-            margin-bottom: 6px; padding: 0 2px;
+        @media (max-width: 768px) {
+            .main-grid { grid-template-columns: 1fr; }
+            header h1 { font-size: 2.2rem; }
         }
-        .bar-info-left { display: flex; align-items: center; gap: 8px; }
-        .bar-info-left .bar-label { font-size: 0.9rem; font-weight: 700; }
-        .bar-info-left .bar-donations {
-            font-size: 0.75rem; color: #8080b0;
-            background: rgba(255,255,255,0.05); padding: 2px 8px; border-radius: 8px;
-        }
-        .bar-info-right { display: flex; align-items: center; gap: 12px; }
-        .bar-info-right .bar-amount { font-size: 0.85rem; font-weight: 600; color: #c0c0e0; }
-        .bar-info-right .bar-percent { font-size: 0.9rem; font-weight: 700; }
-        .bar-track {
-            height: 28px; background: rgba(255,255,255,0.06);
-            border-radius: 14px; overflow: hidden; position: relative;
-        }
-        .bar-fill {
-            height: 100%; border-radius: 14px;
-            transition: width 0.8s cubic-bezier(0.4,0,0.2,1); min-width: 0;
-        }
-        .bar-fill.esquerda { background: linear-gradient(90deg, #e53935, #ff5252); }
-        .bar-fill.centro   { background: linear-gradient(90deg, #fdd835, #ffee58); }
-        .bar-fill.direita  { background: linear-gradient(90deg, #1e88e5, #42a5f5); }
-        .bar-fill.nulo     { background: linear-gradient(90deg, #757575, #9e9e9e); }
 
-        /* Cards de votação */
-        .voting-section {
-            display: grid; grid-template-columns: repeat(2,1fr); gap: 16px; margin-bottom: 30px;
+        /* Painel genérico */
+        .panel {
+            background: rgba(255,255,255,0.025);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 20px;
+            padding: 24px;
+            backdrop-filter: blur(12px);
         }
-        @media (max-width: 600px) {
-            .voting-section { grid-template-columns: 1fr; }
-            header h1 { font-size: 2rem; }
+        .panel-title {
+            font-size: 0.75rem; font-weight: 700; color: #505578;
+            text-transform: uppercase; letter-spacing: 2px; margin-bottom: 20px;
         }
+
+        /* ========== RANKING ========== */
+        .ranking-list { display: flex; flex-direction: column; gap: 12px; }
+
+        .rank-item {
+            display: flex; align-items: center; gap: 14px;
+            padding: 14px 16px;
+            border-radius: 14px;
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.04);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .rank-item::before {
+            content: '';
+            position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
+            border-radius: 4px 0 0 4px; opacity: 0.6;
+        }
+        .rank-item.esquerda::before { background: #e53935; }
+        .rank-item.centro::before   { background: #fdd835; }
+        .rank-item.direita::before  { background: #1e88e5; }
+        .rank-item.nulo::before     { background: #757575; }
+
+        .rank-item.leader {
+            background: rgba(255,215,0,0.04);
+            border-color: rgba(255,215,0,0.15);
+            box-shadow: 0 0 24px rgba(255,215,0,0.06);
+        }
+        .rank-item.leader::before { opacity: 1; width: 5px; }
+
+        .rank-pos {
+            width: 28px; height: 28px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.75rem; font-weight: 800; flex-shrink: 0;
+            background: rgba(255,255,255,0.05); color: #6b7094;
+        }
+        .rank-item.leader .rank-pos {
+            background: linear-gradient(135deg, #ffd700, #ffaa00);
+            color: #1a1a2e;
+        }
+
+        .rank-body { flex: 1; min-width: 0; }
+        .rank-name {
+            font-size: 0.95rem; font-weight: 700;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .rank-name .leader-tag {
+            font-size: 0.6rem; font-weight: 800; text-transform: uppercase;
+            letter-spacing: 1px; padding: 2px 8px; border-radius: 6px;
+            background: linear-gradient(135deg, #ffd700, #ffaa00); color: #1a1a2e;
+        }
+        .rank-meta {
+            display: flex; gap: 16px; margin-top: 4px;
+            font-size: 0.75rem; color: #6b7094;
+        }
+        .rank-meta span { display: flex; align-items: center; gap: 4px; }
+
+        .rank-power {
+            text-align: right; flex-shrink: 0;
+        }
+        .rank-amount {
+            font-size: 1.1rem; font-weight: 800; color: #fff;
+        }
+        .rank-pct {
+            font-size: 0.7rem; font-weight: 600; margin-top: 2px;
+        }
+        .rank-item.esquerda .rank-pct { color: #ff5252; }
+        .rank-item.centro .rank-pct   { color: #ffee58; }
+        .rank-item.direita .rank-pct  { color: #42a5f5; }
+        .rank-item.nulo .rank-pct     { color: #9e9e9e; }
+
+        /* Barra de poder dentro do rank-item */
+        .rank-bar {
+            margin-top: 8px; height: 6px; border-radius: 3px;
+            background: rgba(255,255,255,0.04); overflow: hidden;
+        }
+        .rank-bar-fill {
+            height: 100%; border-radius: 3px;
+            transition: width 0.8s cubic-bezier(0.4,0,0.2,1);
+        }
+        .rank-item.esquerda .rank-bar-fill { background: linear-gradient(90deg, #e53935, #ff5252); }
+        .rank-item.centro .rank-bar-fill   { background: linear-gradient(90deg, #fdd835, #ffee58); }
+        .rank-item.direita .rank-bar-fill  { background: linear-gradient(90deg, #1e88e5, #42a5f5); }
+        .rank-item.nulo .rank-bar-fill     { background: linear-gradient(90deg, #757575, #9e9e9e); }
+
+        /* Totais */
+        .ranking-totals {
+            display: flex; justify-content: center; gap: 32px;
+            margin-top: 20px; padding-top: 16px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+        .ranking-totals .t-item { text-align: center; }
+        .ranking-totals .t-value { font-size: 1.4rem; font-weight: 800; }
+        .ranking-totals .t-label { font-size: 0.7rem; color: #505578; text-transform: uppercase; letter-spacing: 1px; margin-top: 2px; }
+
+        /* ========== VOTAÇÃO ========== */
+        .vote-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 
         .vote-card {
-            background: rgba(255,255,255,0.04); border: 2px solid rgba(255,255,255,0.08);
-            border-radius: 16px; padding: 24px 20px; text-align: center;
-            cursor: pointer; transition: all 0.3s ease; position: relative; overflow: hidden;
+            background: rgba(255,255,255,0.025);
+            border: 2px solid rgba(255,255,255,0.06);
+            border-radius: 16px;
+            padding: 24px 16px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
         }
-        .vote-card::before {
-            content: ''; position: absolute; top: 0; left: 0; right: 0;
-            height: 4px; opacity: 0; transition: opacity 0.3s ease;
+
+        .vote-card::after {
+            content: '';
+            position: absolute; top: 0; left: 0; right: 0; height: 3px;
+            opacity: 0; transition: opacity 0.3s;
         }
-        .vote-card:hover { transform: translateY(-4px); border-color: rgba(255,255,255,0.2); background: rgba(255,255,255,0.08); }
-        .vote-card:hover::before { opacity: 1; }
+        .vote-card.esquerda::after { background: #e53935; }
+        .vote-card.centro::after   { background: #fdd835; }
+        .vote-card.direita::after  { background: #1e88e5; }
+        .vote-card.nulo::after     { background: #757575; }
 
-        .vote-card.esquerda::before { background: linear-gradient(90deg, #e53935, #ff5252); }
-        .vote-card.centro::before   { background: linear-gradient(90deg, #fdd835, #ffee58); }
-        .vote-card.direita::before  { background: linear-gradient(90deg, #1e88e5, #42a5f5); }
-        .vote-card.nulo::before     { background: linear-gradient(90deg, #757575, #9e9e9e); }
+        .vote-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(255,255,255,0.15);
+            background: rgba(255,255,255,0.05);
+        }
+        .vote-card:hover::after { opacity: 1; }
 
-        .vote-card.selected { transform: translateY(-4px); box-shadow: 0 8px 32px rgba(0,0,0,0.3); }
-        .vote-card.selected::before { opacity: 1; }
-        .vote-card.esquerda.selected { border-color: #e53935; background: rgba(229,57,53,0.12); }
-        .vote-card.centro.selected   { border-color: #fdd835; background: rgba(253,216,53,0.12); }
-        .vote-card.direita.selected  { border-color: #1e88e5; background: rgba(30,136,229,0.12); }
-        .vote-card.nulo.selected     { border-color: #757575; background: rgba(117,117,117,0.12); }
+        .vote-card.selected::after { opacity: 1; }
+        .vote-card.esquerda.selected { border-color: #e53935; background: rgba(229,57,53,0.08); }
+        .vote-card.centro.selected   { border-color: #fdd835; background: rgba(253,216,53,0.08); }
+        .vote-card.direita.selected  { border-color: #1e88e5; background: rgba(30,136,229,0.08); }
+        .vote-card.nulo.selected     { border-color: #757575; background: rgba(117,117,117,0.08); }
 
-        /* Líder */
-        .vote-card.leading { box-shadow: 0 0 20px rgba(255,215,0,0.15); }
-        .vote-card.leading .leader-badge {
+        .vote-card .v-icon { font-size: 2rem; margin-bottom: 8px; }
+        .vote-card .v-name { font-size: 1.1rem; font-weight: 800; margin-bottom: 4px; }
+        .vote-card .v-desc { font-size: 0.72rem; color: #505578; line-height: 1.4; }
+        .vote-card .v-action {
+            margin-top: 14px; font-size: 0.7rem; font-weight: 700;
+            text-transform: uppercase; letter-spacing: 1px;
+            padding: 6px 14px; border-radius: 8px;
             display: inline-block;
         }
-        .leader-badge {
-            display: none;
-            background: linear-gradient(135deg, #ffd700, #ffaa00);
-            color: #1a1a2e; font-size: 0.7rem; font-weight: 800;
-            padding: 3px 10px; border-radius: 10px; margin-bottom: 8px;
-            text-transform: uppercase; letter-spacing: 1px;
+        .vote-card.esquerda .v-action { background: rgba(229,57,53,0.1); color: #ff5252; }
+        .vote-card.centro .v-action   { background: rgba(253,216,53,0.1); color: #ffee58; }
+        .vote-card.direita .v-action  { background: rgba(30,136,229,0.1); color: #42a5f5; }
+        .vote-card.nulo .v-action     { background: rgba(117,117,117,0.1); color: #9e9e9e; }
+
+        /* ========== ESPECTRO BAR ========== */
+        .spectrum-section {
+            margin-bottom: 28px;
         }
+        .spectrum-label {
+            display: flex; justify-content: space-between;
+            font-size: 0.65rem; font-weight: 700; text-transform: uppercase;
+            letter-spacing: 1px; color: #505578; margin-bottom: 6px; padding: 0 2px;
+        }
+        .spectrum-bar {
+            height: 40px; border-radius: 12px; overflow: hidden;
+            display: flex; background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        .spectrum-seg {
+            height: 100%; transition: width 0.8s cubic-bezier(0.4,0,0.2,1);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.75rem; font-weight: 800; color: rgba(0,0,0,0.6);
+            min-width: 0; overflow: hidden; white-space: nowrap;
+        }
+        .spectrum-seg.esquerda { background: linear-gradient(90deg, #c62828, #ff5252); }
+        .spectrum-seg.centro   { background: linear-gradient(90deg, #f9a825, #ffee58); }
+        .spectrum-seg.direita  { background: linear-gradient(90deg, #1565c0, #42a5f5); }
+        .spectrum-seg.nulo     { background: linear-gradient(90deg, #616161, #9e9e9e); }
 
-        .vote-icon { font-size: 2.2rem; margin-bottom: 8px; }
-        .vote-title { font-size: 1.3rem; font-weight: 700; margin-bottom: 4px; }
-        .vote-desc { font-size: 0.82rem; color: #8080b0; }
+        .spectrum-desc {
+            text-align: center; margin-top: 10px; font-size: 0.8rem;
+            color: #505578; font-weight: 500;
+        }
+        .spectrum-desc strong { color: #fff; font-weight: 700; }
 
-        /* Modal de doação */
+        /* ========== MODAL ========== */
         .modal-overlay {
             display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0,0,0,0.7); backdrop-filter: blur(8px);
+            background: rgba(0,0,0,0.75); backdrop-filter: blur(10px);
             z-index: 1000; justify-content: center; align-items: center;
         }
         .modal-overlay.active { display: flex; }
         .modal {
-            background: linear-gradient(135deg, #1a1a4e, #2a2a5e);
-            border: 1px solid rgba(255,255,255,0.1); border-radius: 20px;
-            padding: 36px; width: 90%; max-width: 440px; text-align: center;
+            background: linear-gradient(160deg, #12152a, #1a1e3a);
+            border: 1px solid rgba(255,255,255,0.08); border-radius: 20px;
+            padding: 32px; width: 90%; max-width: 420px; text-align: center;
             animation: modalIn 0.3s ease;
         }
         @keyframes modalIn {
-            from { opacity: 0; transform: scale(0.9) translateY(20px); }
+            from { opacity: 0; transform: scale(0.95) translateY(16px); }
             to   { opacity: 1; transform: scale(1)   translateY(0); }
         }
-        .modal h2 { font-size: 1.5rem; margin-bottom: 8px; }
-        .modal .modal-subtitle { color: #a0a0d0; margin-bottom: 24px; font-size: 0.95rem; }
+        .modal h2 { font-size: 1.3rem; font-weight: 800; margin-bottom: 6px; }
+        .modal .modal-subtitle { color: #6b7094; margin-bottom: 20px; font-size: 0.85rem; }
         .modal .selected-option {
-            display: inline-block; padding: 6px 18px; border-radius: 20px;
-            font-weight: 700; font-size: 0.9rem; margin-bottom: 20px;
+            display: inline-block; padding: 5px 16px; border-radius: 20px;
+            font-weight: 700; font-size: 0.8rem; margin-bottom: 18px;
         }
-        .selected-option.esquerda { background: rgba(229,57,53,0.2); color: #ff5252; border: 1px solid #e53935; }
-        .selected-option.centro   { background: rgba(253,216,53,0.2); color: #ffee58; border: 1px solid #fdd835; }
-        .selected-option.direita  { background: rgba(30,136,229,0.2); color: #42a5f5; border: 1px solid #1e88e5; }
-        .selected-option.nulo     { background: rgba(117,117,117,0.2); color: #bdbdbd; border: 1px solid #757575; }
+        .selected-option.esquerda { background: rgba(229,57,53,0.15); color: #ff5252; border: 1px solid rgba(229,57,53,0.3); }
+        .selected-option.centro   { background: rgba(253,216,53,0.15); color: #ffee58; border: 1px solid rgba(253,216,53,0.3); }
+        .selected-option.direita  { background: rgba(30,136,229,0.15); color: #42a5f5; border: 1px solid rgba(30,136,229,0.3); }
+        .selected-option.nulo     { background: rgba(117,117,117,0.15); color: #bdbdbd; border: 1px solid rgba(117,117,117,0.3); }
 
-        .donation-input-group { margin: 20px 0; }
-        .donation-input-group label { display: block; font-size: 0.9rem; color: #a0a0d0; margin-bottom: 8px; text-align: left; }
+        .donation-input-group { margin: 16px 0; }
+        .donation-input-group label { display: block; font-size: 0.8rem; color: #6b7094; margin-bottom: 6px; text-align: left; font-weight: 600; }
         .donation-input-wrapper {
             display: flex; align-items: center; background: rgba(0,0,0,0.3);
-            border: 2px solid rgba(255,255,255,0.1); border-radius: 12px;
+            border: 2px solid rgba(255,255,255,0.08); border-radius: 12px;
             overflow: hidden; transition: border-color 0.3s;
         }
-        .donation-input-wrapper:focus-within { border-color: rgba(255,255,255,0.3); }
+        .donation-input-wrapper:focus-within { border-color: rgba(255,255,255,0.2); }
         .donation-input-wrapper .currency {
-            padding: 14px 12px; font-size: 1.1rem; font-weight: 700;
-            color: #a0a0d0; background: rgba(255,255,255,0.03);
+            padding: 12px; font-size: 1rem; font-weight: 700;
+            color: #6b7094; background: rgba(255,255,255,0.02);
         }
         .donation-input-wrapper input {
             flex: 1; border: none; background: transparent; color: #fff;
-            font-size: 1.3rem; font-weight: 700; padding: 14px 16px 14px 4px; outline: none;
+            font-size: 1.2rem; font-weight: 700; padding: 12px 14px 12px 4px; outline: none;
         }
-        .donation-input-wrapper input::placeholder { color: #505080; }
+        .donation-input-wrapper input::placeholder { color: #3a3e5a; }
 
         .quick-amounts {
-            display: flex; gap: 8px; justify-content: center; margin: 16px 0 20px; flex-wrap: wrap;
+            display: flex; gap: 6px; justify-content: center; margin: 12px 0 18px; flex-wrap: wrap;
         }
         .quick-amount {
-            padding: 8px 16px; border-radius: 20px;
-            border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.04);
-            color: #c0c0e0; font-size: 0.85rem; font-weight: 600;
+            padding: 7px 14px; border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.08); background: rgba(255,255,255,0.03);
+            color: #8b90b0; font-size: 0.8rem; font-weight: 600;
             cursor: pointer; transition: all 0.2s;
         }
-        .quick-amount:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.25); color: #fff; }
+        .quick-amount:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.15); color: #fff; }
 
-        .modal-buttons { display: flex; gap: 12px; }
+        .modal-buttons { display: flex; gap: 10px; }
         .btn {
-            flex: 1; padding: 14px; border-radius: 12px; border: none;
-            font-size: 1rem; font-weight: 700; cursor: pointer; transition: all 0.2s;
+            flex: 1; padding: 13px; border-radius: 12px; border: none;
+            font-size: 0.95rem; font-weight: 700; cursor: pointer; transition: all 0.2s;
         }
-        .btn-cancel { background: rgba(255,255,255,0.06); color: #a0a0d0; border: 1px solid rgba(255,255,255,0.1); }
-        .btn-cancel:hover { background: rgba(255,255,255,0.1); }
+        .btn-cancel { background: rgba(255,255,255,0.04); color: #6b7094; border: 1px solid rgba(255,255,255,0.08); }
+        .btn-cancel:hover { background: rgba(255,255,255,0.08); }
         .btn-pix { background: linear-gradient(135deg, #00b4d8, #0096c7); color: #fff; }
         .btn-pix:hover { background: linear-gradient(135deg, #0096c7, #0077b6); transform: translateY(-1px); }
-        .btn-pix:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+        .btn-pix:disabled { opacity: 0.35; cursor: not-allowed; transform: none; }
 
         /* Pix Result */
         .pix-result {
-            display: none; margin-top: 16px; padding: 20px;
-            background: rgba(0,180,216,0.08); border: 1px solid rgba(0,180,216,0.2);
+            display: none; margin-top: 14px; padding: 18px;
+            background: rgba(0,180,216,0.06); border: 1px solid rgba(0,180,216,0.15);
             border-radius: 12px; text-align: center;
         }
-        .pix-result img { border-radius: 8px; margin: 12px auto; display: block; }
-        .pix-result .pix-code-row { display: flex; gap: 8px; margin-top: 12px; }
+        .pix-result img { border-radius: 8px; margin: 10px auto; display: block; }
+        .pix-result .pix-code-row { display: flex; gap: 8px; margin-top: 10px; }
         .pix-result input {
-            flex: 1; padding: 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1);
-            background: rgba(0,0,0,0.3); color: #fff; font-size: 0.75rem;
+            flex: 1; padding: 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.08);
+            background: rgba(0,0,0,0.3); color: #fff; font-size: 0.7rem;
         }
         .copy-btn {
-            padding: 10px 16px; border-radius: 8px; border: none;
-            background: #00b4d8; color: #fff; font-weight: 700; cursor: pointer; white-space: nowrap;
+            padding: 10px 14px; border-radius: 8px; border: none;
+            background: #00b4d8; color: #fff; font-weight: 700; cursor: pointer; white-space: nowrap; font-size: 0.85rem;
         }
         .copy-btn.copied { background: #4caf50; }
-        .pix-status { margin-top: 12px; color: #a0d0e0; font-size: 0.9rem; }
-        .pix-status.confirmed { color: #66bb6a; font-weight: 700; }
+        .pix-status { margin-top: 10px; color: #7ec8d8; font-size: 0.85rem; }
 
-        /* Overlay sucesso */
+        /* Sucesso */
         .success-overlay {
             display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0,0,0,0.7); backdrop-filter: blur(8px);
+            background: rgba(0,0,0,0.75); backdrop-filter: blur(10px);
             z-index: 1001; justify-content: center; align-items: center;
         }
         .success-overlay.active { display: flex; }
         .success-modal {
-            background: linear-gradient(135deg, #1a3a1a, #1a4a2a);
-            border: 1px solid rgba(76,175,80,0.3); border-radius: 20px;
-            padding: 40px; width: 90%; max-width: 400px; text-align: center;
+            background: linear-gradient(160deg, #0f1f12, #152a18);
+            border: 1px solid rgba(76,175,80,0.2); border-radius: 20px;
+            padding: 36px; width: 90%; max-width: 380px; text-align: center;
             animation: modalIn 0.3s ease;
         }
-        .success-icon { font-size: 4rem; margin-bottom: 16px; }
-        .success-modal h2 { color: #66bb6a; font-size: 1.5rem; margin-bottom: 8px; }
-        .success-modal p { color: #a0d0a0; margin-bottom: 24px; }
+        .success-icon { font-size: 3.5rem; margin-bottom: 14px; }
+        .success-modal h2 { color: #66bb6a; font-size: 1.3rem; font-weight: 800; margin-bottom: 6px; }
+        .success-modal p { color: #7cb880; margin-bottom: 20px; font-size: 0.9rem; }
         .btn-close-success {
-            padding: 14px 40px; border-radius: 12px; border: none;
-            background: rgba(76,175,80,0.2); color: #66bb6a; font-size: 1rem;
-            font-weight: 700; cursor: pointer; border: 1px solid rgba(76,175,80,0.3); transition: all 0.2s;
+            padding: 12px 36px; border-radius: 12px; border: none;
+            background: rgba(76,175,80,0.15); color: #66bb6a; font-size: 0.95rem;
+            font-weight: 700; cursor: pointer; border: 1px solid rgba(76,175,80,0.2); transition: all 0.2s;
         }
-        .btn-close-success:hover { background: rgba(76,175,80,0.3); }
+        .btn-close-success:hover { background: rgba(76,175,80,0.25); }
 
-        footer { text-align: center; padding: 30px 0; color: #505070; font-size: 0.85rem; }
+        footer {
+            text-align: center; padding: 24px 0; color: #3a3e5a; font-size: 0.75rem;
+            font-weight: 500;
+        }
     </style>
 </head>
 <body>
-
+<div class="page">
 <div class="container">
+
     <header>
         <h1>SEU VOTO</h1>
-        <p>Escolha seu posicionamento e confirme com uma doação</p>
+        <p class="subtitle">Escolha seu lado. Doe para votar. O dinheiro fala.</p>
+        <p class="power-msg">O espectro politico e definido pelo poder de cada lado — quanto mais doado, maior a influencia.</p>
     </header>
 
-    <div class="results-bar">
-        <h2>Resultado parcial</h2>
-        <div class="bar-group">
-            <div class="bar-info">
-                <div class="bar-info-left">
-                    <span class="bar-label" style="color:#ff5252">Esquerda</span>
-                    <span class="bar-donations" id="donations-esquerda">0 doações</span>
-                </div>
-                <div class="bar-info-right">
-                    <span class="bar-amount" id="amount-esquerda">R$ 0,00</span>
-                    <span class="bar-percent" id="pct-esquerda">0%</span>
-                </div>
-            </div>
-            <div class="bar-track"><div class="bar-fill esquerda" id="bar-esquerda" style="width:0%"></div></div>
+    <!-- Barra de Espectro Politico -->
+    <div class="spectrum-section">
+        <div class="spectrum-label">
+            <span>Esquerda</span>
+            <span>Centro</span>
+            <span>Direita</span>
+            <span>Nulo</span>
         </div>
-        <div class="bar-group">
-            <div class="bar-info">
-                <div class="bar-info-left">
-                    <span class="bar-label" style="color:#ffee58">Centro</span>
-                    <span class="bar-donations" id="donations-centro">0 doações</span>
-                </div>
-                <div class="bar-info-right">
-                    <span class="bar-amount" id="amount-centro">R$ 0,00</span>
-                    <span class="bar-percent" id="pct-centro">0%</span>
-                </div>
-            </div>
-            <div class="bar-track"><div class="bar-fill centro" id="bar-centro" style="width:0%"></div></div>
+        <div class="spectrum-bar">
+            <div class="spectrum-seg esquerda" id="spec-esquerda" style="width:25%"></div>
+            <div class="spectrum-seg centro"   id="spec-centro"   style="width:25%"></div>
+            <div class="spectrum-seg direita"  id="spec-direita"  style="width:25%"></div>
+            <div class="spectrum-seg nulo"     id="spec-nulo"     style="width:25%"></div>
         </div>
-        <div class="bar-group">
-            <div class="bar-info">
-                <div class="bar-info-left">
-                    <span class="bar-label" style="color:#42a5f5">Direita</span>
-                    <span class="bar-donations" id="donations-direita">0 doações</span>
-                </div>
-                <div class="bar-info-right">
-                    <span class="bar-amount" id="amount-direita">R$ 0,00</span>
-                    <span class="bar-percent" id="pct-direita">0%</span>
-                </div>
-            </div>
-            <div class="bar-track"><div class="bar-fill direita" id="bar-direita" style="width:0%"></div></div>
-        </div>
-        <div class="bar-group">
-            <div class="bar-info">
-                <div class="bar-info-left">
-                    <span class="bar-label" style="color:#9e9e9e">Nulo</span>
-                    <span class="bar-donations" id="donations-nulo">0 doações</span>
-                </div>
-                <div class="bar-info-right">
-                    <span class="bar-amount" id="amount-nulo">R$ 0,00</span>
-                    <span class="bar-percent" id="pct-nulo">0%</span>
-                </div>
-            </div>
-            <div class="bar-track"><div class="bar-fill nulo" id="bar-nulo" style="width:0%"></div></div>
-        </div>
-        <div class="results-summary">
-            <div class="stat">
-                <div class="stat-value" id="total-votes">0</div>
-                <div class="stat-label">Votos</div>
-            </div>
-            <div class="stat">
-                <div class="stat-value" id="total-donated">R$ 0,00</div>
-                <div class="stat-label">Total doado</div>
-            </div>
-        </div>
+        <p class="spectrum-desc" id="spectrum-desc">Doe para aumentar o poder do seu lado</p>
     </div>
 
-    <div class="voting-section">
-        <div class="vote-card esquerda" onclick="selectVote('esquerda')">
-            <div class="leader-badge" id="badge-esquerda">Liderando</div>
-            <div class="vote-icon">🟥</div>
-            <div class="vote-title">Esquerda</div>
-            <div class="vote-desc">Progressismo e igualdade social</div>
+    <!-- 2 Paineis -->
+    <div class="main-grid">
+
+        <!-- Painel Ranking -->
+        <div class="panel">
+            <div class="panel-title">Ranking de poder</div>
+            <div class="ranking-list" id="ranking-list"></div>
+            <div class="ranking-totals">
+                <div class="t-item">
+                    <div class="t-value" id="total-votes">0</div>
+                    <div class="t-label">Votos</div>
+                </div>
+                <div class="t-item">
+                    <div class="t-value" id="total-donated">R$ 0</div>
+                    <div class="t-label">Total doado</div>
+                </div>
+            </div>
         </div>
-        <div class="vote-card centro" onclick="selectVote('centro')">
-            <div class="leader-badge" id="badge-centro">Liderando</div>
-            <div class="vote-icon">🟨</div>
-            <div class="vote-title">Centro</div>
-            <div class="vote-desc">Equilíbrio e moderação</div>
+
+        <!-- Painel Votação -->
+        <div class="panel">
+            <div class="panel-title">Escolha seu voto</div>
+            <div class="vote-grid">
+                <div class="vote-card esquerda" onclick="selectVote('esquerda')">
+                    <div class="v-icon">&#x1F7E5;</div>
+                    <div class="v-name">Esquerda</div>
+                    <div class="v-desc">Progressismo e igualdade social</div>
+                    <div class="v-action">Votar</div>
+                </div>
+                <div class="vote-card centro" onclick="selectVote('centro')">
+                    <div class="v-icon">&#x1F7E8;</div>
+                    <div class="v-name">Centro</div>
+                    <div class="v-desc">Equilibrio e moderacao</div>
+                    <div class="v-action">Votar</div>
+                </div>
+                <div class="vote-card direita" onclick="selectVote('direita')">
+                    <div class="v-icon">&#x1F7E6;</div>
+                    <div class="v-name">Direita</div>
+                    <div class="v-desc">Conservadorismo e liberdade economica</div>
+                    <div class="v-action">Votar</div>
+                </div>
+                <div class="vote-card nulo" onclick="selectVote('nulo')">
+                    <div class="v-icon">&#x2B1C;</div>
+                    <div class="v-name">Nulo</div>
+                    <div class="v-desc">Nao me identifico com nenhum lado</div>
+                    <div class="v-action">Votar</div>
+                </div>
+            </div>
         </div>
-        <div class="vote-card direita" onclick="selectVote('direita')">
-            <div class="leader-badge" id="badge-direita">Liderando</div>
-            <div class="vote-icon">🟦</div>
-            <div class="vote-title">Direita</div>
-            <div class="vote-desc">Conservadorismo e liberdade econômica</div>
-        </div>
-        <div class="vote-card nulo" onclick="selectVote('nulo')">
-            <div class="leader-badge" id="badge-nulo">Liderando</div>
-            <div class="vote-icon">⬜</div>
-            <div class="vote-title">Nulo</div>
-            <div class="vote-desc">Não me identifico com nenhum lado</div>
-        </div>
+
     </div>
 
-    <footer>Seu Voto &copy; 2026 — Votação com doação confirmada</footer>
+    <footer>Seu Voto &copy; 2026 — O poder do voto medido por quem poe a mao no bolso</footer>
+</div>
 </div>
 
-<!-- Modal de Doação -->
+<!-- Modal Doação -->
 <div class="modal-overlay" id="donation-modal">
     <div class="modal">
         <h2>Confirme seu voto</h2>
-        <p class="modal-subtitle">Doe para registrar seu voto. Ele só conta após o pagamento confirmado.</p>
+        <p class="modal-subtitle">Doe via Pix para registrar. Voto conta so apos pagamento confirmado.</p>
         <div class="selected-option" id="modal-selected-option">—</div>
 
         <div class="donation-input-group">
-            <label>Valor da doação</label>
+            <label>Valor da doacao (R$)</label>
             <div class="donation-input-wrapper">
                 <span class="currency">R$</span>
                 <input type="text" id="donation-amount" placeholder="0,00" inputmode="decimal">
@@ -365,27 +486,26 @@
             </div>
         </div>
 
-        <!-- Pix QR Result -->
         <div class="pix-result" id="pix-result">
-            <p style="font-weight:700;font-size:1.1rem">Escaneie o QR Code</p>
-            <p style="font-size:0.85rem;color:#a0a0d0;margin-top:4px" id="pix-amount-display"></p>
+            <p style="font-weight:700;font-size:1rem">Escaneie o QR Code</p>
+            <p style="font-size:0.8rem;color:#6b7094;margin-top:4px" id="pix-amount-display"></p>
             <div id="pix-qr-container"></div>
             <div class="pix-code-row">
                 <input type="text" id="pix-code" readonly>
                 <button class="copy-btn" onclick="copyPix()">Copiar</button>
             </div>
             <div class="pix-status" id="pix-status">Aguardando pagamento...</div>
-            <button class="btn btn-cancel" onclick="closePix()" style="margin-top:12px;flex:none;padding:10px 24px">Voltar</button>
+            <button class="btn btn-cancel" onclick="closePix()" style="margin-top:10px;flex:none;padding:10px 20px">Voltar</button>
         </div>
     </div>
 </div>
 
-<!-- Modal de Sucesso -->
+<!-- Sucesso -->
 <div class="success-overlay" id="success-modal">
     <div class="success-modal">
-        <div class="success-icon">✅</div>
+        <div class="success-icon">&#x2705;</div>
         <h2>Voto registrado!</h2>
-        <p id="success-message">Obrigado pela sua doação</p>
+        <p id="success-message">Obrigado pela sua doacao</p>
         <button class="btn-close-success" onclick="closeSuccess()">Fechar</button>
     </div>
 </div>
@@ -398,6 +518,7 @@ let selectedOption = null;
 let pixPollingTimer = null;
 
 const optionNames = { esquerda: 'Esquerda', centro: 'Centro', direita: 'Direita', nulo: 'Nulo' };
+const optionColors = { esquerda: '#ff5252', centro: '#ffee58', direita: '#42a5f5', nulo: '#9e9e9e' };
 const OPTIONS = ['esquerda', 'centro', 'direita', 'nulo'];
 
 function loadVotes() {
@@ -411,42 +532,69 @@ function loadVotes() {
     };
 }
 
-function saveVotes(data) {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-}
+function saveVotes(data) { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); }
 
 function formatMoney(val) {
-    return 'R$ ' + val.toFixed(2).replace('.', ',');
+    return 'R$ ' + val.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 }
 
 function updateUI() {
     const data = loadVotes();
-    let totalVotes = 0;
-    let totalAmount = 0;
-    let maxVotes = 0;
-    let leader = null;
+    let totalVotes = 0, totalAmount = 0;
 
     OPTIONS.forEach(opt => {
-        const d = data[opt];
-        totalVotes += d.votes;
-        totalAmount += d.amount;
-        if (d.votes > maxVotes) { maxVotes = d.votes; leader = opt; }
+        totalVotes += data[opt].votes;
+        totalAmount += data[opt].amount;
     });
 
     document.getElementById('total-votes').textContent = totalVotes;
     document.getElementById('total-donated').textContent = formatMoney(totalAmount);
 
+    // Spectrum bar — based on amount (power)
     OPTIONS.forEach(opt => {
+        const seg = document.getElementById('spec-' + opt);
+        const pct = totalAmount > 0 ? (data[opt].amount / totalAmount * 100) : 25;
+        seg.style.width = pct + '%';
+        seg.textContent = pct >= 8 ? pct.toFixed(0) + '%' : '';
+    });
+
+    // Spectrum description
+    if (totalAmount > 0) {
+        const sorted = [...OPTIONS].sort((a, b) => data[b].amount - data[a].amount);
+        const leaderName = optionNames[sorted[0]];
+        const leaderPct = (data[sorted[0]].amount / totalAmount * 100).toFixed(1);
+        document.getElementById('spectrum-desc').innerHTML =
+            '<strong>' + leaderName + '</strong> domina o espectro com ' + leaderPct + '% do poder total';
+    }
+
+    // Ranking — sorted by amount (power)
+    const sorted = [...OPTIONS].sort((a, b) => data[b].amount - data[a].amount);
+    const listEl = document.getElementById('ranking-list');
+    listEl.innerHTML = '';
+
+    sorted.forEach((opt, i) => {
         const d = data[opt];
-        const pct = totalVotes > 0 ? ((d.votes / totalVotes) * 100) : 0;
+        const pct = totalAmount > 0 ? (d.amount / totalAmount * 100) : 0;
+        const isLeader = i === 0 && d.amount > 0;
 
-        document.getElementById('bar-' + opt).style.width = pct + '%';
-        document.getElementById('pct-' + opt).textContent = pct.toFixed(1) + '%';
-        document.getElementById('donations-' + opt).textContent = d.votes + (d.votes === 1 ? ' doação' : ' doações');
-        document.getElementById('amount-' + opt).textContent = formatMoney(d.amount);
-
-        const card = document.querySelector('.vote-card.' + opt);
-        card.classList.toggle('leading', opt === leader && maxVotes > 0);
+        const item = document.createElement('div');
+        item.className = 'rank-item ' + opt + (isLeader ? ' leader' : '');
+        item.innerHTML =
+            '<div class="rank-pos">' + (i + 1) + '</div>' +
+            '<div class="rank-body">' +
+                '<div class="rank-name">' + optionNames[opt] +
+                    (isLeader ? ' <span class="leader-tag">Lider</span>' : '') +
+                '</div>' +
+                '<div class="rank-meta">' +
+                    '<span>' + d.votes + (d.votes === 1 ? ' doacao' : ' doacoes') + '</span>' +
+                '</div>' +
+                '<div class="rank-bar"><div class="rank-bar-fill" style="width:' + pct + '%"></div></div>' +
+            '</div>' +
+            '<div class="rank-power">' +
+                '<div class="rank-amount">' + formatMoney(d.amount) + '</div>' +
+                '<div class="rank-pct">' + pct.toFixed(1) + '%</div>' +
+            '</div>';
+        listEl.appendChild(item);
     });
 }
 
@@ -482,8 +630,7 @@ function setAmount(value) {
 
 function getAmount() {
     const raw = document.getElementById('donation-amount').value;
-    const cleaned = raw.replace(/[^\d,\.]/g, '').replace(',', '.');
-    return parseFloat(cleaned) || 0;
+    return parseFloat(raw.replace(/[^\d,\.]/g, '').replace(',', '.')) || 0;
 }
 
 function validateAmount() {
@@ -492,9 +639,6 @@ function validateAmount() {
 
 document.getElementById('donation-amount').addEventListener('input', validateAmount);
 
-// ============================================
-// PIX — via Stripe
-// ============================================
 async function payPix() {
     if (!selectedOption) return;
     const amount = getAmount();
@@ -510,18 +654,18 @@ async function payPix() {
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ amount, method: 'pix', vote: selectedOption })
         });
-        const data = await resp.json();
+        const result = await resp.json();
 
-        if (data.type === 'pix' && data.qr_data) {
-            document.getElementById('pix-code').value = data.qr_data;
+        if (result.type === 'pix' && result.qr_data) {
+            document.getElementById('pix-code').value = result.qr_data;
             document.getElementById('pix-amount-display').textContent = formatMoney(amount) + ' — ' + optionNames[selectedOption];
 
             const container = document.getElementById('pix-qr-container');
             container.innerHTML = '';
-            if (data.qr_image) {
+            if (result.qr_image) {
                 const img = document.createElement('img');
-                img.src = data.qr_image;
-                img.width = 220; img.height = 220;
+                img.src = result.qr_image;
+                img.width = 200; img.height = 200;
                 img.alt = 'QR Code Pix';
                 container.appendChild(img);
             }
@@ -531,12 +675,12 @@ async function payPix() {
             document.getElementById('pix-result').style.display = 'block';
             document.getElementById('pay-buttons').style.display = 'none';
 
-            startPixPolling(data.payment_intent_id, amount);
+            startPixPolling(result.payment_intent_id, amount);
         } else {
-            alert('Erro ao gerar Pix: ' + (data.error || 'Tente novamente'));
+            alert('Erro ao gerar Pix: ' + (result.error || 'Tente novamente'));
         }
     } catch (e) {
-        alert('Erro de conexão. Tente novamente.');
+        alert('Erro de conexao. Tente novamente.');
     } finally {
         btn.disabled = false;
         btn.textContent = 'Gerar Pix';
@@ -549,16 +693,14 @@ function startPixPolling(paymentIntentId, amount) {
     pixPollingTimer = setInterval(async () => {
         attempts++;
         if (attempts > 120) { stopPixPolling(); return; }
-
         try {
             const resp = await fetch(CHECK_URL, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ payment_intent_id: paymentIntentId })
             });
-            const data = await resp.json();
-
-            if (data.status === 'succeeded') {
+            const result = await resp.json();
+            if (result.status === 'succeeded') {
                 stopPixPolling();
                 registerVote(selectedOption, amount);
                 document.getElementById('donation-modal').classList.remove('active');
@@ -589,9 +731,6 @@ function copyPix() {
     });
 }
 
-// ============================================
-// Registra voto após pagamento confirmado
-// ============================================
 function registerVote(vote, amount) {
     const data = loadVotes();
     data[vote].votes++;
@@ -601,23 +740,19 @@ function registerVote(vote, amount) {
 }
 
 function showSuccess(vote, amount) {
-    const formatted = formatMoney(amount);
     document.getElementById('success-message').textContent =
-        'Obrigado pela sua doação de ' + formatted + '. Seu voto em "' + optionNames[vote] + '" foi registrado!';
+        'Obrigado pela sua doacao de ' + formatMoney(amount) + '. Seu voto em "' + optionNames[vote] + '" foi registrado!';
     document.getElementById('success-modal').classList.add('active');
     document.querySelectorAll('.vote-card').forEach(c => c.classList.remove('selected'));
     selectedOption = null;
 }
 
-function closeSuccess() {
-    document.getElementById('success-modal').classList.remove('active');
-}
+function closeSuccess() { document.getElementById('success-modal').classList.remove('active'); }
 
 document.getElementById('donation-modal').addEventListener('click', function(e) { if (e.target === this) closeModal(); });
 document.getElementById('success-modal').addEventListener('click', function(e) { if (e.target === this) closeSuccess(); });
 
 updateUI();
 </script>
-
 </body>
 </html>
