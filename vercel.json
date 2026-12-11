@@ -1,4 +1,7 @@
 {
+  "rewrites": [
+    { "source": "/", "destination": "/seu-voto.html" }
+  ],
   "headers": [
     {
       "source": "/api/(.*)",
