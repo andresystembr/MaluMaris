@@ -54,7 +54,6 @@ function stripeRequest(method, path, params, secretKey) {
 
 const ALLOWED_ORIGINS = [
   'https://seu-voto-one.vercel.app',
-  'https://seuvoto.app',
   'https://seuvoto.digital',
   'https://www.seuvoto.digital'
 ];
