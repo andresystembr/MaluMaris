@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { width: 1080px; height: 1920px; overflow: hidden; background: #0b0e1a; font-family: 'Inter', sans-serif; }
+.wrap { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; padding: 80px 60px; }
+.glow { position: absolute; border-radius: 50%; filter: blur(160px); opacity: 0.18; }
+.g1 { width: 700px; height: 700px; background: #e53935; top: -100px; left: -150px; }
+.g2 { width: 700px; height: 700px; background: #1e88e5; bottom: -100px; right: -150px; }
+.g3 { width: 400px; height: 400px; background: #fdd835; top: 40%; left: 50%; transform: translateX(-50%); opacity: 0.06; }
+.side-bars { position: absolute; left: 0; top: 0; height: 100%; display: flex; flex-direction: column; }
+.sb { flex: 1; width: 6px; }
+.sb-r { background: #e53935; }
+.sb-y { background: #fdd835; }
+.sb-b { background: #1e88e5; }
+.sb-g { background: #757575; }
+.bars { display: flex; gap: 18px; margin-bottom: 50px; z-index: 1; }
+.bar { width: 56px; height: 220px; border-radius: 28px; }
+.b-r { background: linear-gradient(180deg, #e53935, #ff5252); }
+.b-y { background: linear-gradient(180deg, #fdd835, #ffee58); }
+.b-b { background: linear-gradient(180deg, #1e88e5, #42a5f5); }
+.b-g { background: linear-gradient(180deg, #757575, #9e9e9e); }
+.title { font-size: 110px; font-weight: 900; color: #fff; letter-spacing: 3px; z-index: 1; }
+.dot { color: #fdd835; }
+.sub { font-size: 36px; color: #6b7094; font-weight: 600; margin-top: 16px; z-index: 1; }
+.divider { width: 120px; height: 4px; background: linear-gradient(90deg, #e53935, #fdd835, #1e88e5); border-radius: 2px; margin: 50px 0; z-index: 1; }
+.msg { font-size: 52px; font-weight: 800; color: #fff; text-align: center; line-height: 1.4; z-index: 1; }
+.msg em { font-style: normal; color: #fdd835; }
+.action { margin-top: 60px; padding: 24px 60px; border-radius: 50px; background: linear-gradient(135deg, #ffd700, #ffaa00); font-size: 32px; font-weight: 800; color: #0b0e1a; letter-spacing: 2px; z-index: 1; }
+.url { font-size: 26px; color: #505578; margin-top: 40px; letter-spacing: 2px; font-weight: 600; z-index: 1; }
+.swipe { margin-top: 80px; color: #6b7094; font-size: 22px; z-index: 1; letter-spacing: 1px; }
+.swipe-arrow { display: block; margin-top: 8px; font-size: 32px; color: #fdd835; animation: bounce 1.5s infinite; }
+@keyframes bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(10px); } }
+</style></head>
+<body>
+<div class="wrap">
+  <div class="glow g1"></div>
+  <div class="glow g2"></div>
+  <div class="glow g3"></div>
+  <div class="side-bars"><div class="sb sb-r"></div><div class="sb sb-y"></div><div class="sb sb-b"></div><div class="sb sb-g"></div></div>
+  <div class="bars">
+    <div class="bar b-r"></div>
+    <div class="bar b-y"></div>
+    <div class="bar b-b"></div>
+    <div class="bar b-g"></div>
+  </div>
+  <div class="title">SEU VOTO<span class="dot">.</span></div>
+  <div class="sub">Doe para votar. O dinheiro fala.</div>
+  <div class="divider"></div>
+  <div class="msg">Escolha seu <em>lado</em>.<br>Doe via <em>Pix</em>.<br>Faça seu espectro<br><em>dominar</em>.</div>
+  <div class="action">VOTE AGORA</div>
+  <div class="url">seuvoto.digital</div>
+  <div class="swipe">Arraste para cima<span class="swipe-arrow">^</span></div>
+</div>
+</body></html>
