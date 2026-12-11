@@ -52,8 +52,21 @@ function stripeRequest(method, path, params, secretKey) {
   });
 }
 
+const ALLOWED_ORIGINS = [
+  'https://seu-voto-one.vercel.app',
+  'https://seuvoto.app'
+];
+
+function getAllowedOrigin(req) {
+  const origin = req.headers.origin || '';
+  if (ALLOWED_ORIGINS.includes(origin)) return origin;
+  if (origin.endsWith('.vercel.app') && origin.includes('seu-voto')) return origin;
+  return ALLOWED_ORIGINS[0];
+}
+
 module.exports = async function handler(req, res) {
-  res.setHeader('Access-Control-Allow-Origin', '*');
+  const allowedOrigin = getAllowedOrigin(req);
+  res.setHeader('Access-Control-Allow-Origin', allowedOrigin);
   res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
 
@@ -63,82 +76,54 @@ module.exports = async function handler(req, res) {
   const secretKey = process.env.STRIPE_SECRET_KEY;
   if (!secretKey) return res.status(500).json({ error: 'STRIPE_SECRET_KEY não configurado' });
 
-  const { amount, method, vote } = req.body;
+  const { amount, vote } = req.body;
   const validVotes = ['esquerda', 'centro', 'direita', 'nulo'];
 
-  if (!amount || amount <= 0) return res.status(400).json({ error: 'Valor inválido' });
-  if (!vote || !validVotes.includes(vote)) return res.status(400).json({ error: 'Voto inválido' });
+  const numAmount = Number(amount);
+  if (!amount || isNaN(numAmount) || numAmount < 1) {
+    return res.status(400).json({ error: 'Valor mínimo de R$ 1,00' });
+  }
+  if (numAmount > 50000) {
+    return res.status(400).json({ error: 'Valor máximo de R$ 50.000,00' });
+  }
+  if (!vote || !validVotes.includes(vote)) {
+    return res.status(400).json({ error: 'Voto inválido' });
+  }
 
-  const amountCents = Math.round(Number(amount) * 100);
-  const siteUrl = req.headers.origin || req.headers.referer?.replace(/\/[^/]*$/, '') || 'https://seuvoto.vercel.app';
-
+  const amountCents = Math.round(numAmount * 100);
   const voteLabels = { esquerda: 'Esquerda', centro: 'Centro', direita: 'Direita', nulo: 'Nulo' };
-  const description = 'Voto: ' + voteLabels[vote] + ' — R$ ' + Number(amount).toFixed(2);
+  const description = 'Voto: ' + voteLabels[vote] + ' — R$ ' + numAmount.toFixed(2);
 
   try {
-    if (method === 'pix') {
-      const piResp = await stripeRequest('POST', '/payment_intents', {
-        amount: amountCents,
-        currency: 'brl',
-        automatic_payment_methods: { enabled: 'true', allow_redirects: 'never' },
-        payment_method_data: { type: 'pix' },
-        confirm: 'true',
-        description,
-        metadata: { vote, amount: String(amount) }
-      }, secretKey);
-
-      const pi = piResp.data;
-
-      if (pi.error) {
-        return res.status(400).json({ error: pi.error.message || 'Erro ao criar pagamento Pix' });
-      }
-
-      const pixAction = pi.next_action && pi.next_action.pix_display_qr_code;
-      if (pixAction) {
-        return res.status(200).json({
-          type: 'pix',
-          payment_intent_id: pi.id,
-          qr_data: pixAction.data,
-          qr_image: pixAction.image_url_png,
-          expires_at: pixAction.expires_at,
-          vote
-        });
-      }
-
-      return res.status(400).json({ error: 'Erro ao gerar QR Code Pix' });
-    }
-
-    // Cartão: Stripe Checkout Session
-    const sessionResp = await stripeRequest('POST', '/checkout/sessions', {
-      mode: 'payment',
-      line_items: [{
-        price_data: {
-          currency: 'brl',
-          product_data: {
-            name: 'Voto: ' + voteLabels[vote],
-            description: 'Doação de R$ ' + Number(amount).toFixed(2) + ' — Seu Voto'
-          },
-          unit_amount: amountCents
-        },
-        quantity: 1
-      }],
-      metadata: { vote, amount: String(amount) },
-      success_url: siteUrl + '/seu-voto.html?status=approved&vote=' + vote + '&amount=' + amount,
-      cancel_url: siteUrl + '/seu-voto.html?status=rejected'
+    const piResp = await stripeRequest('POST', '/payment_intents', {
+      amount: amountCents,
+      currency: 'brl',
+      automatic_payment_methods: { enabled: 'true', allow_redirects: 'never' },
+      payment_method_data: { type: 'pix' },
+      confirm: 'true',
+      description,
+      metadata: { vote, amount: String(numAmount) }
     }, secretKey);
 
-    const session = sessionResp.data;
+    const pi = piResp.data;
 
-    if (session.error) {
-      return res.status(400).json({ error: session.error.message || 'Erro ao criar checkout' });
+    if (pi.error) {
+      return res.status(400).json({ error: pi.error.message || 'Erro ao criar pagamento Pix' });
     }
 
-    if (session.url) {
-      return res.status(200).json({ type: 'card', init_point: session.url });
+    const pixAction = pi.next_action && pi.next_action.pix_display_qr_code;
+    if (pixAction) {
+      return res.status(200).json({
+        type: 'pix',
+        payment_intent_id: pi.id,
+        qr_data: pixAction.data,
+        qr_image: pixAction.image_url_png,
+        expires_at: pixAction.expires_at
+      });
     }
 
-    return res.status(400).json({ error: 'Erro ao criar sessão de checkout' });
+    return res.status(400).json({ error: 'Erro ao gerar QR Code Pix' });
   } catch (e) {
-    return res.status(500).json({ error: 'Erro de conexão: ' + e.message });
+    return res.status(500).json({ error: 'Erro de conexão. Tente novamente.' });
   }
 };

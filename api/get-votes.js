@@ -20,13 +20,27 @@ function stripeGet(path, secretKey) {
   });
 }
 
+const ALLOWED_ORIGINS = [
+  'https://seu-voto-one.vercel.app',
+  'https://seuvoto.app'
+];
+
+function getAllowedOrigin(req) {
+  const origin = req.headers.origin || '';
+  if (ALLOWED_ORIGINS.includes(origin)) return origin;
+  if (origin.endsWith('.vercel.app') && origin.includes('seu-voto')) return origin;
+  return ALLOWED_ORIGINS[0];
+}
+
 module.exports = async function handler(req, res) {
-  res.setHeader('Access-Control-Allow-Origin', '*');
+  const allowedOrigin = getAllowedOrigin(req);
+  res.setHeader('Access-Control-Allow-Origin', allowedOrigin);
   res.setHeader('Access-Control-Allow-Methods', 'GET, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
-  res.setHeader('Cache-Control', 's-maxage=10, stale-while-revalidate=30');
+  res.setHeader('Cache-Control', 's-maxage=15, stale-while-revalidate=45');
 
   if (req.method === 'OPTIONS') return res.status(200).end();
+  if (req.method !== 'GET') return res.status(405).json({ error: 'Method not allowed' });
 
   const secretKey = process.env.STRIPE_SECRET_KEY;
   if (!secretKey) return res.status(500).json({ error: 'STRIPE_SECRET_KEY não configurado' });
@@ -74,6 +88,6 @@ module.exports = async function handler(req, res) {
 
     return res.status(200).json(totals);
   } catch (e) {
-    return res.status(500).json({ error: 'Erro: ' + e.message });
+    return res.status(500).json({ error: 'Erro de conexão' });
   }
 };
