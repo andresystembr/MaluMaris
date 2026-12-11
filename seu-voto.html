@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seu Voto</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0a2e 0%, #1a1a4e 50%, #0a0a2e 100%);
+            min-height: 100vh;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        .container { max-width: 900px; margin: 0 auto; padding: 20px; }
+
+        header { text-align: center; padding: 40px 0 30px; }
+        header h1 {
+            font-size: 2.8rem; font-weight: 800; letter-spacing: 2px;
+            background: linear-gradient(90deg, #fff, #c0c0ff);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        header p { margin-top: 10px; font-size: 1.1rem; color: #a0a0d0; }
+
+        /* Resultados */
+        .results-bar {
+            background: rgba(255,255,255,0.05); border-radius: 16px; padding: 24px;
+            margin-bottom: 30px; backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.08);
+        }
+        .results-bar h2 {
+            font-size: 1.1rem; color: #a0a0d0; margin-bottom: 16px;
+            text-transform: uppercase; letter-spacing: 1px;
+        }
+        .results-summary {
+            display: flex; justify-content: center; gap: 32px; margin-top: 16px; flex-wrap: wrap;
+        }
+        .results-summary .stat { text-align: center; }
+        .results-summary .stat-value { font-size: 1.3rem; font-weight: 700; color: #fff; }
+        .results-summary .stat-label { font-size: 0.8rem; color: #8080b0; margin-top: 2px; }
+
+        .bar-group { margin-bottom: 14px; }
+        .bar-info {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 6px; padding: 0 2px;
+        }
+        .bar-info-left { display: flex; align-items: center; gap: 8px; }
+        .bar-info-left .bar-label { font-size: 0.9rem; font-weight: 700; }
+        .bar-info-left .bar-donations {
+            font-size: 0.75rem; color: #8080b0;
+            background: rgba(255,255,255,0.05); padding: 2px 8px; border-radius: 8px;
+        }
+        .bar-info-right { display: flex; align-items: center; gap: 12px; }
+        .bar-info-right .bar-amount { font-size: 0.85rem; font-weight: 600; color: #c0c0e0; }
+        .bar-info-right .bar-percent { font-size: 0.9rem; font-weight: 700; }
+        .bar-track {
+            height: 28px; background: rgba(255,255,255,0.06);
+            border-radius: 14px; overflow: hidden; position: relative;
+        }
+        .bar-fill {
+            height: 100%; border-radius: 14px;
+            transition: width 0.8s cubic-bezier(0.4,0,0.2,1); min-width: 0;
+        }
+        .bar-fill.esquerda { background: linear-gradient(90deg, #e53935, #ff5252); }
+        .bar-fill.centro   { background: linear-gradient(90deg, #fdd835, #ffee58); }
+        .bar-fill.direita  { background: linear-gradient(90deg, #1e88e5, #42a5f5); }
+        .bar-fill.nulo     { background: linear-gradient(90deg, #757575, #9e9e9e); }
+
+        /* Cards de votação */
+        .voting-section {
+            display: grid; grid-template-columns: repeat(2,1fr); gap: 16px; margin-bottom: 30px;
+        }
+        @media (max-width: 600px) {
+            .voting-section { grid-template-columns: 1fr; }
+            header h1 { font-size: 2rem; }
+        }
+
+        .vote-card {
+            background: rgba(255,255,255,0.04); border: 2px solid rgba(255,255,255,0.08);
+            border-radius: 16px; padding: 24px 20px; text-align: center;
+            cursor: pointer; transition: all 0.3s ease; position: relative; overflow: hidden;
+        }
+        .vote-card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0;
+            height: 4px; opacity: 0; transition: opacity 0.3s ease;
+        }
+        .vote-card:hover { transform: translateY(-4px); border-color: rgba(255,255,255,0.2); background: rgba(255,255,255,0.08); }
+        .vote-card:hover::before { opacity: 1; }
+
+        .vote-card.esquerda::before { background: linear-gradient(90deg, #e53935, #ff5252); }
+        .vote-card.centro::before   { background: linear-gradient(90deg, #fdd835, #ffee58); }
+        .vote-card.direita::before  { background: linear-gradient(90deg, #1e88e5, #42a5f5); }
+        .vote-card.nulo::before     { background: linear-gradient(90deg, #757575, #9e9e9e); }
+
+        .vote-card.selected { transform: translateY(-4px); box-shadow: 0 8px 32px rgba(0,0,0,0.3); }
+        .vote-card.selected::before { opacity: 1; }
+        .vote-card.esquerda.selected { border-color: #e53935; background: rgba(229,57,53,0.12); }
+        .vote-card.centro.selected   { border-color: #fdd835; background: rgba(253,216,53,0.12); }
+        .vote-card.direita.selected  { border-color: #1e88e5; background: rgba(30,136,229,0.12); }
+        .vote-card.nulo.selected     { border-color: #757575; background: rgba(117,117,117,0.12); }
+
+        /* Líder */
+        .vote-card.leading { box-shadow: 0 0 20px rgba(255,215,0,0.15); }
+        .vote-card.leading .leader-badge {
+            display: inline-block;
+        }
+        .leader-badge {
+            display: none;
+            background: linear-gradient(135deg, #ffd700, #ffaa00);
+            color: #1a1a2e; font-size: 0.7rem; font-weight: 800;
+            padding: 3px 10px; border-radius: 10px; margin-bottom: 8px;
+            text-transform: uppercase; letter-spacing: 1px;
+        }
+
+        .vote-icon { font-size: 2.2rem; margin-bottom: 8px; }
+        .vote-title { font-size: 1.3rem; font-weight: 700; margin-bottom: 4px; }
+        .vote-desc { font-size: 0.82rem; color: #8080b0; }
+
+        /* Modal de doação */
+        .modal-overlay {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7); backdrop-filter: blur(8px);
+            z-index: 1000; justify-content: center; align-items: center;
+        }
+        .modal-overlay.active { display: flex; }
+        .modal {
+            background: linear-gradient(135deg, #1a1a4e, #2a2a5e);
+            border: 1px solid rgba(255,255,255,0.1); border-radius: 20px;
+            padding: 36px; width: 90%; max-width: 440px; text-align: center;
+            animation: modalIn 0.3s ease;
+        }
+        @keyframes modalIn {
+            from { opacity: 0; transform: scale(0.9) translateY(20px); }
+            to   { opacity: 1; transform: scale(1)   translateY(0); }
+        }
+        .modal h2 { font-size: 1.5rem; margin-bottom: 8px; }
+        .modal .modal-subtitle { color: #a0a0d0; margin-bottom: 24px; font-size: 0.95rem; }
+        .modal .selected-option {
+            display: inline-block; padding: 6px 18px; border-radius: 20px;
+            font-weight: 700; font-size: 0.9rem; margin-bottom: 20px;
+        }
+        .selected-option.esquerda { background: rgba(229,57,53,0.2); color: #ff5252; border: 1px solid #e53935; }
+        .selected-option.centro   { background: rgba(253,216,53,0.2); color: #ffee58; border: 1px solid #fdd835; }
+        .selected-option.direita  { background: rgba(30,136,229,0.2); color: #42a5f5; border: 1px solid #1e88e5; }
+        .selected-option.nulo     { background: rgba(117,117,117,0.2); color: #bdbdbd; border: 1px solid #757575; }
+
+        .donation-input-group { margin: 20px 0; }
+        .donation-input-group label { display: block; font-size: 0.9rem; color: #a0a0d0; margin-bottom: 8px; text-align: left; }
+        .donation-input-wrapper {
+            display: flex; align-items: center; background: rgba(0,0,0,0.3);
+            border: 2px solid rgba(255,255,255,0.1); border-radius: 12px;
+            overflow: hidden; transition: border-color 0.3s;
+        }
+        .donation-input-wrapper:focus-within { border-color: rgba(255,255,255,0.3); }
+        .donation-input-wrapper .currency {
+            padding: 14px 12px; font-size: 1.1rem; font-weight: 700;
+            color: #a0a0d0; background: rgba(255,255,255,0.03);
+        }
+        .donation-input-wrapper input {
+            flex: 1; border: none; background: transparent; color: #fff;
+            font-size: 1.3rem; font-weight: 700; padding: 14px 16px 14px 4px; outline: none;
+        }
+        .donation-input-wrapper input::placeholder { color: #505080; }
+
+        .quick-amounts {
+            display: flex; gap: 8px; justify-content: center; margin: 16px 0 20px; flex-wrap: wrap;
+        }
+        .quick-amount {
+            padding: 8px 16px; border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.04);
+            color: #c0c0e0; font-size: 0.85rem; font-weight: 600;
+            cursor: pointer; transition: all 0.2s;
+        }
+        .quick-amount:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.25); color: #fff; }
+
+        .modal-buttons { display: flex; gap: 12px; }
+        .btn {
+            flex: 1; padding: 14px; border-radius: 12px; border: none;
+            font-size: 1rem; font-weight: 700; cursor: pointer; transition: all 0.2s;
+        }
+        .btn-cancel { background: rgba(255,255,255,0.06); color: #a0a0d0; border: 1px solid rgba(255,255,255,0.1); }
+        .btn-cancel:hover { background: rgba(255,255,255,0.1); }
+        .btn-pix { background: linear-gradient(135deg, #00b4d8, #0096c7); color: #fff; }
+        .btn-pix:hover { background: linear-gradient(135deg, #0096c7, #0077b6); transform: translateY(-1px); }
+        .btn-pix:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+
+        /* Pix Result */
+        .pix-result {
+            display: none; margin-top: 16px; padding: 20px;
+            background: rgba(0,180,216,0.08); border: 1px solid rgba(0,180,216,0.2);
+            border-radius: 12px; text-align: center;
+        }
+        .pix-result img { border-radius: 8px; margin: 12px auto; display: block; }
+        .pix-result .pix-code-row { display: flex; gap: 8px; margin-top: 12px; }
+        .pix-result input {
+            flex: 1; padding: 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1);
+            background: rgba(0,0,0,0.3); color: #fff; font-size: 0.75rem;
+        }
+        .copy-btn {
+            padding: 10px 16px; border-radius: 8px; border: none;
+            background: #00b4d8; color: #fff; font-weight: 700; cursor: pointer; white-space: nowrap;
+        }
+        .copy-btn.copied { background: #4caf50; }
+        .pix-status { margin-top: 12px; color: #a0d0e0; font-size: 0.9rem; }
+        .pix-status.confirmed { color: #66bb6a; font-weight: 700; }
+
+        /* Overlay sucesso */
+        .success-overlay {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7); backdrop-filter: blur(8px);
+            z-index: 1001; justify-content: center; align-items: center;
+        }
+        .success-overlay.active { display: flex; }
+        .success-modal {
+            background: linear-gradient(135deg, #1a3a1a, #1a4a2a);
+            border: 1px solid rgba(76,175,80,0.3); border-radius: 20px;
+            padding: 40px; width: 90%; max-width: 400px; text-align: center;
+            animation: modalIn 0.3s ease;
+        }
+        .success-icon { font-size: 4rem; margin-bottom: 16px; }
+        .success-modal h2 { color: #66bb6a; font-size: 1.5rem; margin-bottom: 8px; }
+        .success-modal p { color: #a0d0a0; margin-bottom: 24px; }
+        .btn-close-success {
+            padding: 14px 40px; border-radius: 12px; border: none;
+            background: rgba(76,175,80,0.2); color: #66bb6a; font-size: 1rem;
+            font-weight: 700; cursor: pointer; border: 1px solid rgba(76,175,80,0.3); transition: all 0.2s;
+        }
+        .btn-close-success:hover { background: rgba(76,175,80,0.3); }
+
+        footer { text-align: center; padding: 30px 0; color: #505070; font-size: 0.85rem; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>SEU VOTO</h1>
+        <p>Escolha seu posicionamento e confirme com uma doação</p>
+    </header>
+
+    <div class="results-bar">
+        <h2>Resultado parcial</h2>
+        <div class="bar-group">
+            <div class="bar-info">
+                <div class="bar-info-left">
+                    <span class="bar-label" style="color:#ff5252">Esquerda</span>
+                    <span class="bar-donations" id="donations-esquerda">0 doações</span>
+                </div>
+                <div class="bar-info-right">
+                    <span class="bar-amount" id="amount-esquerda">R$ 0,00</span>
+                    <span class="bar-percent" id="pct-esquerda">0%</span>
+                </div>
+            </div>
+            <div class="bar-track"><div class="bar-fill esquerda" id="bar-esquerda" style="width:0%"></div></div>
+        </div>
+        <div class="bar-group">
+            <div class="bar-info">
+                <div class="bar-info-left">
+                    <span class="bar-label" style="color:#ffee58">Centro</span>
+                    <span class="bar-donations" id="donations-centro">0 doações</span>
+                </div>
+                <div class="bar-info-right">
+                    <span class="bar-amount" id="amount-centro">R$ 0,00</span>
+                    <span class="bar-percent" id="pct-centro">0%</span>
+                </div>
+            </div>
+            <div class="bar-track"><div class="bar-fill centro" id="bar-centro" style="width:0%"></div></div>
+        </div>
+        <div class="bar-group">
+            <div class="bar-info">
+                <div class="bar-info-left">
+                    <span class="bar-label" style="color:#42a5f5">Direita</span>
+                    <span class="bar-donations" id="donations-direita">0 doações</span>
+                </div>
+                <div class="bar-info-right">
+                    <span class="bar-amount" id="amount-direita">R$ 0,00</span>
+                    <span class="bar-percent" id="pct-direita">0%</span>
+                </div>
+            </div>
+            <div class="bar-track"><div class="bar-fill direita" id="bar-direita" style="width:0%"></div></div>
+        </div>
+        <div class="bar-group">
+            <div class="bar-info">
+                <div class="bar-info-left">
+                    <span class="bar-label" style="color:#9e9e9e">Nulo</span>
+                    <span class="bar-donations" id="donations-nulo">0 doações</span>
+                </div>
+                <div class="bar-info-right">
+                    <span class="bar-amount" id="amount-nulo">R$ 0,00</span>
+                    <span class="bar-percent" id="pct-nulo">0%</span>
+                </div>
+            </div>
+            <div class="bar-track"><div class="bar-fill nulo" id="bar-nulo" style="width:0%"></div></div>
+        </div>
+        <div class="results-summary">
+            <div class="stat">
+                <div class="stat-value" id="total-votes">0</div>
+                <div class="stat-label">Votos</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value" id="total-donated">R$ 0,00</div>
+                <div class="stat-label">Total doado</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="voting-section">
+        <div class="vote-card esquerda" onclick="selectVote('esquerda')">
+            <div class="leader-badge" id="badge-esquerda">Liderando</div>
+            <div class="vote-icon">🟥</div>
+            <div class="vote-title">Esquerda</div>
+            <div class="vote-desc">Progressismo e igualdade social</div>
+        </div>
+        <div class="vote-card centro" onclick="selectVote('centro')">
+            <div class="leader-badge" id="badge-centro">Liderando</div>
+            <div class="vote-icon">🟨</div>
+            <div class="vote-title">Centro</div>
+            <div class="vote-desc">Equilíbrio e moderação</div>
+        </div>
+        <div class="vote-card direita" onclick="selectVote('direita')">
+            <div class="leader-badge" id="badge-direita">Liderando</div>
+            <div class="vote-icon">🟦</div>
+            <div class="vote-title">Direita</div>
+            <div class="vote-desc">Conservadorismo e liberdade econômica</div>
+        </div>
+        <div class="vote-card nulo" onclick="selectVote('nulo')">
+            <div class="leader-badge" id="badge-nulo">Liderando</div>
+            <div class="vote-icon">⬜</div>
+            <div class="vote-title">Nulo</div>
+            <div class="vote-desc">Não me identifico com nenhum lado</div>
+        </div>
+    </div>
+
+    <footer>Seu Voto &copy; 2026 — Votação com doação confirmada</footer>
+</div>
+
+<!-- Modal de Doação -->
+<div class="modal-overlay" id="donation-modal">
+    <div class="modal">
+        <h2>Confirme seu voto</h2>
+        <p class="modal-subtitle">Doe para registrar seu voto. Ele só conta após o pagamento confirmado.</p>
+        <div class="selected-option" id="modal-selected-option">—</div>
+
+        <div class="donation-input-group">
+            <label>Valor da doação</label>
+            <div class="donation-input-wrapper">
+                <span class="currency">R$</span>
+                <input type="text" id="donation-amount" placeholder="0,00" inputmode="decimal">
+            </div>
+        </div>
+
+        <div class="quick-amounts">
+            <button class="quick-amount" onclick="setAmount('5,00')">R$ 5</button>
+            <button class="quick-amount" onclick="setAmount('10,00')">R$ 10</button>
+            <button class="quick-amount" onclick="setAmount('25,00')">R$ 25</button>
+            <button class="quick-amount" onclick="setAmount('50,00')">R$ 50</button>
+        </div>
+
+        <div id="pay-buttons">
+            <div class="modal-buttons">
+                <button class="btn btn-cancel" onclick="closeModal()">Cancelar</button>
+                <button class="btn btn-pix" id="btn-pix" onclick="payPix()" disabled>Gerar Pix</button>
+            </div>
+        </div>
+
+        <!-- Pix QR Result -->
+        <div class="pix-result" id="pix-result">
+            <p style="font-weight:700;font-size:1.1rem">Escaneie o QR Code</p>
+            <p style="font-size:0.85rem;color:#a0a0d0;margin-top:4px" id="pix-amount-display"></p>
+            <div id="pix-qr-container"></div>
+            <div class="pix-code-row">
+                <input type="text" id="pix-code" readonly>
+                <button class="copy-btn" onclick="copyPix()">Copiar</button>
+            </div>
+            <div class="pix-status" id="pix-status">Aguardando pagamento...</div>
+            <button class="btn btn-cancel" onclick="closePix()" style="margin-top:12px;flex:none;padding:10px 24px">Voltar</button>
+        </div>
+    </div>
+</div>
+
+<!-- Modal de Sucesso -->
+<div class="success-overlay" id="success-modal">
+    <div class="success-modal">
+        <div class="success-icon">✅</div>
+        <h2>Voto registrado!</h2>
+        <p id="success-message">Obrigado pela sua doação</p>
+        <button class="btn-close-success" onclick="closeSuccess()">Fechar</button>
+    </div>
+</div>
+
+<script>
+const API_URL = location.origin + '/api/create-vote-payment';
+const CHECK_URL = location.origin + '/api/check-payment';
+const STORAGE_KEY = 'seu-voto-data';
+let selectedOption = null;
+let pixPollingTimer = null;
+
+const optionNames = { esquerda: 'Esquerda', centro: 'Centro', direita: 'Direita', nulo: 'Nulo' };
+const OPTIONS = ['esquerda', 'centro', 'direita', 'nulo'];
+
+function loadVotes() {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) return JSON.parse(saved);
+    return {
+        esquerda: { votes: 0, amount: 0 },
+        centro:   { votes: 0, amount: 0 },
+        direita:  { votes: 0, amount: 0 },
+        nulo:     { votes: 0, amount: 0 }
+    };
+}
+
+function saveVotes(data) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+}
+
+function formatMoney(val) {
+    return 'R$ ' + val.toFixed(2).replace('.', ',');
+}
+
+function updateUI() {
+    const data = loadVotes();
+    let totalVotes = 0;
+    let totalAmount = 0;
+    let maxVotes = 0;
+    let leader = null;
+
+    OPTIONS.forEach(opt => {
+        const d = data[opt];
+        totalVotes += d.votes;
+        totalAmount += d.amount;
+        if (d.votes > maxVotes) { maxVotes = d.votes; leader = opt; }
+    });
+
+    document.getElementById('total-votes').textContent = totalVotes;
+    document.getElementById('total-donated').textContent = formatMoney(totalAmount);
+
+    OPTIONS.forEach(opt => {
+        const d = data[opt];
+        const pct = totalVotes > 0 ? ((d.votes / totalVotes) * 100) : 0;
+
+        document.getElementById('bar-' + opt).style.width = pct + '%';
+        document.getElementById('pct-' + opt).textContent = pct.toFixed(1) + '%';
+        document.getElementById('donations-' + opt).textContent = d.votes + (d.votes === 1 ? ' doação' : ' doações');
+        document.getElementById('amount-' + opt).textContent = formatMoney(d.amount);
+
+        const card = document.querySelector('.vote-card.' + opt);
+        card.classList.toggle('leading', opt === leader && maxVotes > 0);
+    });
+}
+
+function selectVote(option) {
+    selectedOption = option;
+    document.querySelectorAll('.vote-card').forEach(c => c.classList.remove('selected'));
+    document.querySelector('.vote-card.' + option).classList.add('selected');
+
+    const badge = document.getElementById('modal-selected-option');
+    badge.textContent = optionNames[option];
+    badge.className = 'selected-option ' + option;
+
+    document.getElementById('donation-amount').value = '';
+    document.getElementById('btn-pix').disabled = true;
+    document.getElementById('pix-result').style.display = 'none';
+    document.getElementById('pay-buttons').style.display = 'block';
+
+    document.getElementById('donation-modal').classList.add('active');
+    document.getElementById('donation-amount').focus();
+}
+
+function closeModal() {
+    document.getElementById('donation-modal').classList.remove('active');
+    document.querySelectorAll('.vote-card').forEach(c => c.classList.remove('selected'));
+    selectedOption = null;
+    stopPixPolling();
+}
+
+function setAmount(value) {
+    document.getElementById('donation-amount').value = value;
+    validateAmount();
+}
+
+function getAmount() {
+    const raw = document.getElementById('donation-amount').value;
+    const cleaned = raw.replace(/[^\d,\.]/g, '').replace(',', '.');
+    return parseFloat(cleaned) || 0;
+}
+
+function validateAmount() {
+    document.getElementById('btn-pix').disabled = !(getAmount() > 0);
+}
+
+document.getElementById('donation-amount').addEventListener('input', validateAmount);
+
+// ============================================
+// PIX — via Stripe
+// ============================================
+async function payPix() {
+    if (!selectedOption) return;
+    const amount = getAmount();
+    if (amount <= 0) return;
+
+    const btn = document.getElementById('btn-pix');
+    btn.disabled = true;
+    btn.textContent = 'Gerando Pix...';
+
+    try {
+        const resp = await fetch(API_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ amount, method: 'pix', vote: selectedOption })
+        });
+        const data = await resp.json();
+
+        if (data.type === 'pix' && data.qr_data) {
+            document.getElementById('pix-code').value = data.qr_data;
+            document.getElementById('pix-amount-display').textContent = formatMoney(amount) + ' — ' + optionNames[selectedOption];
+
+            const container = document.getElementById('pix-qr-container');
+            container.innerHTML = '';
+            if (data.qr_image) {
+                const img = document.createElement('img');
+                img.src = data.qr_image;
+                img.width = 220; img.height = 220;
+                img.alt = 'QR Code Pix';
+                container.appendChild(img);
+            }
+
+            document.getElementById('pix-status').textContent = 'Aguardando pagamento...';
+            document.getElementById('pix-status').className = 'pix-status';
+            document.getElementById('pix-result').style.display = 'block';
+            document.getElementById('pay-buttons').style.display = 'none';
+
+            startPixPolling(data.payment_intent_id, amount);
+        } else {
+            alert('Erro ao gerar Pix: ' + (data.error || 'Tente novamente'));
+        }
+    } catch (e) {
+        alert('Erro de conexão. Tente novamente.');
+    } finally {
+        btn.disabled = false;
+        btn.textContent = 'Gerar Pix';
+    }
+}
+
+function startPixPolling(paymentIntentId, amount) {
+    stopPixPolling();
+    let attempts = 0;
+    pixPollingTimer = setInterval(async () => {
+        attempts++;
+        if (attempts > 120) { stopPixPolling(); return; }
+
+        try {
+            const resp = await fetch(CHECK_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ payment_intent_id: paymentIntentId })
+            });
+            const data = await resp.json();
+
+            if (data.status === 'succeeded') {
+                stopPixPolling();
+                registerVote(selectedOption, amount);
+                document.getElementById('donation-modal').classList.remove('active');
+                showSuccess(selectedOption, amount);
+            }
+        } catch (e) {}
+    }, 3000);
+}
+
+function stopPixPolling() {
+    if (pixPollingTimer) { clearInterval(pixPollingTimer); pixPollingTimer = null; }
+}
+
+function closePix() {
+    stopPixPolling();
+    document.getElementById('pix-result').style.display = 'none';
+    document.getElementById('pay-buttons').style.display = 'block';
+}
+
+function copyPix() {
+    const code = document.getElementById('pix-code');
+    code.select();
+    navigator.clipboard.writeText(code.value).then(() => {
+        const btn = document.querySelector('.copy-btn');
+        btn.textContent = 'Copiado!';
+        btn.classList.add('copied');
+        setTimeout(() => { btn.textContent = 'Copiar'; btn.classList.remove('copied'); }, 3000);
+    });
+}
+
+// ============================================
+// Registra voto após pagamento confirmado
+// ============================================
+function registerVote(vote, amount) {
+    const data = loadVotes();
+    data[vote].votes++;
+    data[vote].amount += amount;
+    saveVotes(data);
+    updateUI();
+}
+
+function showSuccess(vote, amount) {
+    const formatted = formatMoney(amount);
+    document.getElementById('success-message').textContent =
+        'Obrigado pela sua doação de ' + formatted + '. Seu voto em "' + optionNames[vote] + '" foi registrado!';
+    document.getElementById('success-modal').classList.add('active');
+    document.querySelectorAll('.vote-card').forEach(c => c.classList.remove('selected'));
+    selectedOption = null;
+}
+
+function closeSuccess() {
+    document.getElementById('success-modal').classList.remove('active');
+}
+
+document.getElementById('donation-modal').addEventListener('click', function(e) { if (e.target === this) closeModal(); });
+document.getElementById('success-modal').addEventListener('click', function(e) { if (e.target === this) closeSuccess(); });
+
+updateUI();
+</script>
+
+</body>
+</html>
