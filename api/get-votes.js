@@ -45,7 +45,7 @@ module.exports = async function handler(req, res) {
     let startingAfter = null;
 
     while (hasMore) {
-      let path = '/payment_intents?limit=100';
+      let path = '/payment_intents?limit=100&created[gte]=1796955000';
       if (startingAfter) path += '&starting_after=' + startingAfter;
 
       const result = await stripeGet(path, secretKey);
