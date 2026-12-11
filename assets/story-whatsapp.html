@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { width: 1080px; height: 1920px; overflow: hidden; font-family: 'Segoe UI', Arial, sans-serif; background: #0b0e1a; }
+
+.container {
+  width: 1080px; height: 1920px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  position: relative;
+  background: radial-gradient(ellipse at 50% 30%, rgba(37,211,102,0.12), transparent 50%),
+              radial-gradient(ellipse at 30% 70%, rgba(229,57,53,0.08), transparent 40%),
+              radial-gradient(ellipse at 70% 60%, rgba(30,136,229,0.08), transparent 40%),
+              #0b0e1a;
+}
+
+.novo-badge {
+  background: linear-gradient(135deg, #25D366, #128C7E);
+  border-radius: 50px; padding: 14px 44px;
+  font-size: 24px; font-weight: 800; color: #fff;
+  letter-spacing: 5px; text-transform: uppercase;
+  margin-bottom: 50px;
+  box-shadow: 0 8px 40px rgba(37,211,102,0.3);
+}
+
+.whatsapp-icon {
+  width: 180px; height: 180px; border-radius: 40px;
+  background: linear-gradient(135deg, #25D366, #128C7E);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 50px;
+  box-shadow: 0 16px 60px rgba(37,211,102,0.25);
+}
+
+.whatsapp-icon svg { width: 110px; height: 110px; }
+
+.main-text {
+  font-size: 64px; font-weight: 900; color: #fff;
+  text-align: center; line-height: 1.15;
+  padding: 0 80px;
+  margin-bottom: 20px;
+}
+
+.main-text .green {
+  color: #25D366;
+}
+
+.sub-text {
+  font-size: 32px; color: rgba(255,255,255,0.6);
+  text-align: center; line-height: 1.4;
+  padding: 0 100px;
+  margin-bottom: 60px;
+}
+
+.benefits {
+  display: flex; flex-direction: column; gap: 20px;
+  width: 760px;
+  margin-bottom: 60px;
+}
+
+.benefit {
+  display: flex; align-items: center; gap: 20px;
+  background: rgba(37,211,102,0.06);
+  border: 1px solid rgba(37,211,102,0.12);
+  border-radius: 18px; padding: 20px 28px;
+}
+
+.benefit-icon {
+  font-size: 36px; flex-shrink: 0;
+}
+
+.benefit-text {
+  font-size: 26px; color: rgba(255,255,255,0.85); font-weight: 500;
+}
+.benefit-text strong { color: #fff; font-weight: 700; }
+
+.cta-area {
+  display: flex; flex-direction: column; align-items: center; gap: 16px;
+}
+
+.cta-btn {
+  background: linear-gradient(135deg, #25D366, #128C7E);
+  border-radius: 60px; padding: 26px 72px;
+  font-size: 34px; font-weight: 900; color: #fff;
+  text-transform: uppercase; letter-spacing: 3px;
+  box-shadow: 0 10px 50px rgba(37,211,102,0.3);
+}
+
+.cta-sub {
+  font-size: 22px; color: rgba(255,255,255,0.35);
+  letter-spacing: 1px;
+}
+
+.brand {
+  position: absolute; top: 80px;
+  font-size: 36px; font-weight: 900; letter-spacing: 4px;
+  background: linear-gradient(90deg, #e53935, #fdd835, #1e88e5, #9e9e9e);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+
+.swipe {
+  position: absolute; bottom: 90px;
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  color: rgba(255,255,255,0.4);
+}
+.swipe-arrow { font-size: 36px; }
+.swipe-text { font-size: 18px; text-transform: uppercase; letter-spacing: 3px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="brand">SEU VOTO</div>
+
+  <div class="novo-badge">NOVIDADE</div>
+
+  <div class="whatsapp-icon">
+    <svg viewBox="0 0 24 24" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </div>
+
+  <div class="main-text">
+    Agora temos nosso<br>canal no <span class="green">WhatsApp</span>
+  </div>
+
+  <div class="sub-text">
+    Siga para acompanhar a batalha do espectro político em tempo real
+  </div>
+
+  <div class="benefits">
+    <div class="benefit">
+      <div class="benefit-icon">📊</div>
+      <div class="benefit-text"><strong>Rankings ao vivo</strong> do espectro</div>
+    </div>
+    <div class="benefit">
+      <div class="benefit-icon">🔔</div>
+      <div class="benefit-text"><strong>Novidades</strong> e atualizações</div>
+    </div>
+    <div class="benefit">
+      <div class="benefit-icon">🗳️</div>
+      <div class="benefit-text">Vote direto pelo <strong>link no canal</strong></div>
+    </div>
+  </div>
+
+  <div class="cta-area">
+    <div class="cta-btn">Siga o canal</div>
+    <div class="cta-sub">seuvoto.digital</div>
+  </div>
+
+  <div class="swipe">
+    <div class="swipe-arrow">⌃</div>
+    <div class="swipe-text">Arraste para cima</div>
+  </div>
+</div>
+</body>
+</html>
