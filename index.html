@@ -491,43 +491,26 @@
         /* ========== BARRA COMPARTILHAR + REDES ========== */
         .share-bar {
             display: flex; align-items: center; justify-content: center;
-            gap: 10px; flex-wrap: wrap;
-            margin-bottom: 24px;
-            padding: 16px 20px;
-            background: rgba(255,255,255,0.025);
-            border: 1px solid rgba(255,255,255,0.06);
-            border-radius: 16px;
-            backdrop-filter: blur(8px);
+            gap: 12px;
+            margin-bottom: 20px;
         }
         .share-bar .bar-label {
-            font-size: 0.78rem; font-weight: 700; color: rgba(255,255,255,0.5);
-            margin-right: 4px; white-space: nowrap;
+            font-size: 0.7rem; font-weight: 600; color: rgba(255,255,255,0.3);
+            letter-spacing: 0.5px;
         }
         .share-bar .sb {
-            display: inline-flex; align-items: center; gap: 6px;
-            padding: 9px 16px; border-radius: 10px; border: none;
-            font-size: 0.8rem; font-weight: 700; cursor: pointer;
-            transition: all 0.2s; text-decoration: none; color: #fff;
+            width: 36px; height: 36px; border-radius: 50%; border: none;
+            display: inline-flex; align-items: center; justify-content: center;
+            cursor: pointer; transition: all 0.2s; text-decoration: none;
+            font-size: 0.85rem; color: #fff;
         }
-        .share-bar .sb:hover { transform: translateY(-2px); filter: brightness(1.15); }
+        .share-bar .sb:hover { transform: translateY(-2px); filter: brightness(1.2); }
         .share-bar .sb-whatsapp { background: #25D366; }
         .share-bar .sb-instagram { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
-        .share-bar .sb-x { background: #000; border: 1px solid rgba(255,255,255,0.15); }
+        .share-bar .sb-x { background: rgba(255,255,255,0.1); }
         .share-bar .sb-facebook { background: #1877F2; }
-        .share-bar .sb-copy {
-            background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.6);
-            border: 1px solid rgba(255,255,255,0.1);
-        }
-        .share-bar .sb-copy.copied {
-            background: rgba(76,175,80,0.15); color: #66bb6a;
-            border-color: rgba(76,175,80,0.3);
-        }
-
-        @media (max-width: 768px) {
-            .share-bar { gap: 8px; padding: 14px 14px; }
-            .share-bar .bar-label { width: 100%; text-align: center; margin-right: 0; margin-bottom: 4px; }
-            .share-bar .sb { padding: 8px 12px; font-size: 0.75rem; }
-        }
+        .share-bar .sb-copy { background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.4); }
+        .share-bar .sb-copy.copied { background: rgba(76,175,80,0.2); color: #66bb6a; }
 
         footer {
             text-align: center; padding: 24px 0; color: #3a3e5a; font-size: 0.75rem;
@@ -547,12 +530,12 @@
 
     <!-- Barra de Compartilhar + Redes Sociais -->
     <div class="share-bar">
-        <span class="bar-label">Compartilhe:</span>
-        <a class="sb sb-whatsapp" href="https://api.whatsapp.com/send?text=Escolha%20seu%20lado%20no%20espectro%20pol%C3%ADtico.%20Doe%20via%20Pix%20e%20fa%C3%A7a%20seu%20lado%20dominar!%20https%3A%2F%2Fseuvoto.digital" target="_blank" rel="noopener">WhatsApp</a>
-        <a class="sb sb-instagram" href="https://instagram.com/seuvoto.digital" target="_blank" rel="noopener">Instagram</a>
-        <a class="sb sb-x" href="https://twitter.com/intent/tweet?text=Escolha%20seu%20lado%20no%20espectro%20pol%C3%ADtico.%20Doe%20via%20Pix%20%E2%80%94%20cada%20R%241%20%3D%201%20voto!&url=https%3A%2F%2Fseuvoto.digital" target="_blank" rel="noopener">X</a>
-        <a class="sb sb-facebook" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fseuvoto.digital" target="_blank" rel="noopener">Facebook</a>
-        <button class="sb sb-copy" onclick="copySiteLink(this)">Copiar link</button>
+        <span class="bar-label">Compartilhe</span>
+        <a class="sb sb-whatsapp" href="https://api.whatsapp.com/send?text=Escolha%20seu%20lado%20no%20espectro%20pol%C3%ADtico.%20Doe%20via%20Pix%20e%20fa%C3%A7a%20seu%20lado%20dominar!%20https%3A%2F%2Fseuvoto.digital" target="_blank" rel="noopener" title="WhatsApp">&#x1F4AC;</a>
+        <a class="sb sb-instagram" href="https://instagram.com/seuvoto.digital" target="_blank" rel="noopener" title="Instagram">&#x1F4F7;</a>
+        <a class="sb sb-x" href="https://twitter.com/intent/tweet?text=Escolha%20seu%20lado%20no%20espectro%20pol%C3%ADtico.%20Doe%20via%20Pix%20%E2%80%94%20cada%20R%241%20%3D%201%20voto!&url=https%3A%2F%2Fseuvoto.digital" target="_blank" rel="noopener" title="X">&#x1D54F;</a>
+        <a class="sb sb-facebook" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fseuvoto.digital" target="_blank" rel="noopener" title="Facebook">&#x0066;</a>
+        <button class="sb sb-copy" onclick="copySiteLink(this)" title="Copiar link">&#x1F517;</button>
     </div>
 
     <!-- Barra de Espectro Politico -->
