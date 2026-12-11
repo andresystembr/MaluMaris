@@ -423,6 +423,8 @@
         .share-btn:hover { transform: translateY(-2px); }
         .share-whatsapp { background: #25D366; }
         .share-twitter { background: #1DA1F2; }
+        .share-facebook { background: #1877F2; }
+        .share-instagram { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
         .share-copy-link { background: rgba(255,255,255,0.1); color: #aaa; border: 1px solid rgba(255,255,255,0.1); }
         .share-copy-link.copied { background: rgba(76,175,80,0.2); color: #66bb6a; border-color: rgba(76,175,80,0.3); }
 
@@ -623,7 +625,9 @@
             <p class="share-label">Eu votei! Vamos juntos dominar</p>
             <div class="share-buttons">
                 <a class="share-btn share-whatsapp" id="share-whatsapp" href="#" target="_blank" rel="noopener">WhatsApp</a>
+                <a class="share-btn share-facebook" id="share-facebook" href="#" target="_blank" rel="noopener">Facebook</a>
                 <a class="share-btn share-twitter" id="share-twitter" href="#" target="_blank" rel="noopener">Twitter / X</a>
+                <button class="share-btn share-instagram" onclick="shareInstagram()">Instagram</button>
                 <button class="share-btn share-copy-link" onclick="copyShareLink()">Copiar link</button>
             </div>
         </div>
@@ -886,12 +890,25 @@ function showSuccess(vote, amount) {
 
     document.getElementById('share-whatsapp').href =
         'https://api.whatsapp.com/send?text=' + encodeURIComponent(shareText + ' ' + shareUrl);
+    document.getElementById('share-facebook').href =
+        'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(shareUrl) + '&quote=' + encodeURIComponent(shareText);
     document.getElementById('share-twitter').href =
         'https://twitter.com/intent/tweet?text=' + encodeURIComponent(shareText) + '&url=' + encodeURIComponent(shareUrl);
 
     document.getElementById('success-modal').classList.add('active');
     document.querySelectorAll('.vote-card').forEach(c => c.classList.remove('selected'));
     selectedOption = null;
+}
+
+function shareInstagram() {
+    navigator.clipboard.writeText('Eu votei! Vamos juntos dominar o espectro político. Doe e faça seu lado vencer! https://seu-voto-one.vercel.app').then(() => {
+        const btn = document.querySelector('.share-instagram');
+        btn.textContent = 'Texto copiado!';
+        setTimeout(() => {
+            btn.textContent = 'Instagram';
+            window.open('https://instagram.com', '_blank');
+        }, 1500);
+    });
 }
 
 function copyShareLink() {
