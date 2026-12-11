@@ -439,7 +439,7 @@
     <header>
         <h1>SEU VOTO</h1>
         <p class="subtitle">Escolha seu lado. Doe para votar. O dinheiro fala.</p>
-        <p class="power-msg">O espectro politico e definido pelo poder de cada lado — quanto mais doado, maior a influencia.</p>
+        <p class="power-msg">O espectro político é definido pelo poder de cada lado — quanto mais doado, maior a influência.</p>
     </header>
 
     <!-- Barra de Espectro Politico -->
@@ -498,19 +498,19 @@
                 <div class="vote-card centro" onclick="selectVote('centro')">
                     <div class="v-icon">&#x1F7E8;</div>
                     <div class="v-name">Centro</div>
-                    <div class="v-desc">Equilibrio e moderacao</div>
+                    <div class="v-desc">Equilíbrio e moderação</div>
                     <div class="v-action">Votar</div>
                 </div>
                 <div class="vote-card direita" onclick="selectVote('direita')">
                     <div class="v-icon">&#x1F7E6;</div>
                     <div class="v-name">Direita</div>
-                    <div class="v-desc">Conservadorismo e liberdade economica</div>
+                    <div class="v-desc">Conservadorismo e liberdade econômica</div>
                     <div class="v-action">Votar</div>
                 </div>
                 <div class="vote-card nulo" onclick="selectVote('nulo')">
                     <div class="v-icon">&#x2B1C;</div>
                     <div class="v-name">Nulo</div>
-                    <div class="v-desc">Nao me identifico com nenhum lado</div>
+                    <div class="v-desc">Não me identifico com nenhum lado</div>
                     <div class="v-action">Votar</div>
                 </div>
             </div>
@@ -518,7 +518,7 @@
 
     </div>
 
-    <footer>Seu Voto &copy; 2026 — O poder do voto medido por quem poe a mao no bolso</footer>
+    <footer>Seu Voto &copy; 2026 — O poder do voto medido por quem põe a mão no bolso</footer>
 </div>
 </div>
 
@@ -526,11 +526,11 @@
 <div class="modal-overlay" id="donation-modal">
     <div class="modal">
         <h2>Confirme seu voto</h2>
-        <p class="modal-subtitle">Doe via Pix para registrar. Voto conta so apos pagamento confirmado.</p>
+        <p class="modal-subtitle">Doe via Pix para registrar. Voto conta só após pagamento confirmado.</p>
         <div class="selected-option" id="modal-selected-option">—</div>
 
         <div class="donation-input-group">
-            <label>Valor da doacao (R$)</label>
+            <label>Valor da doação (R$)</label>
             <div class="donation-input-wrapper">
                 <span class="currency">R$</span>
                 <input type="text" id="donation-amount" placeholder="0,00" inputmode="decimal">
@@ -570,7 +570,7 @@
     <div class="success-modal">
         <div class="success-icon">&#x2705;</div>
         <h2>Voto registrado!</h2>
-        <p id="success-message">Obrigado pela sua doacao</p>
+        <p id="success-message">Obrigado pela sua doação</p>
         <button class="btn-close-success" onclick="closeSuccess()">Fechar</button>
     </div>
 </div>
@@ -651,7 +651,7 @@ function updateUI() {
                     (isLeader ? ' <span class="leader-tag">Lider</span>' : '') +
                 '</div>' +
                 '<div class="rank-meta">' +
-                    '<span>' + d.votes + (d.votes === 1 ? ' doacao' : ' doacoes') + '</span>' +
+                    '<span>' + d.votes + (d.votes === 1 ? ' doação' : ' doações') + '</span>' +
                 '</div>' +
                 '<div class="rank-bar"><div class="rank-bar-fill" style="width:' + pct + '%"></div></div>' +
             '</div>' +
@@ -745,7 +745,7 @@ async function payPix() {
             alert('Erro ao gerar Pix: ' + (result.error || 'Tente novamente'));
         }
     } catch (e) {
-        alert('Erro de conexao. Tente novamente.');
+        alert('Erro de conexão. Tente novamente.');
     } finally {
         btn.disabled = false;
         btn.textContent = 'Gerar Pix';
@@ -806,7 +806,7 @@ function registerVote(vote, amount) {
 
 function showSuccess(vote, amount) {
     document.getElementById('success-message').textContent =
-        'Obrigado pela sua doacao de ' + formatMoney(amount) + '. Seu voto em "' + optionNames[vote] + '" foi registrado!';
+        'Obrigado pela sua doação de ' + formatMoney(amount) + '. Seu voto em "' + optionNames[vote] + '" foi registrado!';
     document.getElementById('success-modal').classList.add('active');
     document.querySelectorAll('.vote-card').forEach(c => c.classList.remove('selected'));
     selectedOption = null;
