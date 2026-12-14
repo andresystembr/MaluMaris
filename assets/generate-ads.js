@@ -4,6 +4,7 @@ const path = require('path');
 const ads = [
   { file: 'ad-feed.html', output: 'ad-feed.png', width: 1080, height: 1080 },
   { file: 'ad-stories.html', output: 'ad-stories.png', width: 1080, height: 1920 },
+  { file: 'og-image.html', output: 'og-image.png', width: 1200, height: 630 },
 ];
 
 (async () => {

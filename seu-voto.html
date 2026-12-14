@@ -15,9 +15,13 @@
     <meta property="og:url" content="https://seuvoto.digital">
     <meta property="og:site_name" content="Seu Voto">
     <meta property="og:locale" content="pt_BR">
+    <meta property="og:image" content="https://seuvoto.digital/assets/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
 
     <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://seuvoto.digital/assets/og-image.png">
     <meta name="twitter:title" content="Seu Voto — Doe para votar. O dinheiro fala.">
     <meta name="twitter:description" content="Escolha seu lado político, doe via Pix e faça seu espectro dominar.">
 
@@ -463,6 +467,73 @@
 
 
 
+        /* ========== COMO FUNCIONA ========== */
+        .how-it-works {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+        .how-step {
+            text-align: center;
+            padding: 20px 12px;
+            background: rgba(255,255,255,0.025);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 16px;
+            position: relative;
+        }
+        .how-step .step-num {
+            width: 32px; height: 32px; border-radius: 50%;
+            background: linear-gradient(135deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03));
+            border: 1px solid rgba(255,255,255,0.1);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.8rem; font-weight: 800; color: rgba(255,255,255,0.5);
+            margin: 0 auto 10px;
+        }
+        .how-step .step-icon { font-size: 1.6rem; margin-bottom: 8px; }
+        .how-step .step-title { font-size: 0.85rem; font-weight: 700; color: #fff; margin-bottom: 4px; }
+        .how-step .step-desc { font-size: 0.7rem; color: #505578; line-height: 1.4; }
+        @media (max-width: 768px) {
+            .how-it-works { grid-template-columns: 1fr; gap: 10px; }
+            .how-step { display: flex; align-items: center; gap: 14px; text-align: left; padding: 14px 16px; }
+            .how-step .step-num { margin: 0; flex-shrink: 0; }
+            .how-step .step-icon { display: none; }
+            .how-step .step-title { margin-bottom: 2px; }
+        }
+
+        /* ========== FEED DE ATIVIDADE ========== */
+        .activity-feed {
+            overflow: hidden;
+            height: 36px;
+            position: relative;
+            margin-bottom: 28px;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.04);
+        }
+        .activity-item {
+            position: absolute;
+            width: 100%;
+            text-align: center;
+            padding: 8px 16px;
+            font-size: 0.8rem;
+            color: rgba(255,255,255,0.5);
+            font-weight: 500;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s ease;
+        }
+        .activity-item.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .activity-item .act-name { color: rgba(255,255,255,0.75); font-weight: 600; }
+        .activity-item .act-option { font-weight: 700; }
+        .activity-item .act-option.esquerda { color: #ff5252; }
+        .activity-item .act-option.centro { color: #ffee58; }
+        .activity-item .act-option.direita { color: #42a5f5; }
+        .activity-item .act-option.nulo { color: #9e9e9e; }
+
         footer {
             text-align: center; padding: 24px 0; color: #3a3e5a; font-size: 0.75rem;
             font-weight: 500;
@@ -495,6 +566,34 @@
         <p class="spectrum-desc" id="spectrum-desc">Doe para aumentar o poder do seu lado</p>
     </div>
 
+    <!-- Como funciona -->
+    <div class="how-it-works">
+        <div class="how-step">
+            <div class="step-num">1</div>
+            <div class="step-icon">&#x1F3AF;</div>
+            <div>
+                <div class="step-title">Escolha seu lado</div>
+                <div class="step-desc">Esquerda, Direita, Centro ou Nulo</div>
+            </div>
+        </div>
+        <div class="how-step">
+            <div class="step-num">2</div>
+            <div class="step-icon">&#x1F4B2;</div>
+            <div>
+                <div class="step-title">Doe via Pix</div>
+                <div class="step-desc">Cada R$1 = 1 voto pro seu lado</div>
+            </div>
+        </div>
+        <div class="how-step">
+            <div class="step-num">3</div>
+            <div class="step-icon">&#x1F3C6;</div>
+            <div>
+                <div class="step-title">Domine o ranking</div>
+                <div class="step-desc">O lado com mais votos lidera o espectro</div>
+            </div>
+        </div>
+    </div>
+
     <!-- Social proof + Vote + Ranking -->
     <div class="main-flow">
 
@@ -503,6 +602,9 @@
             <span class="pulse-dot"></span>
             <strong id="total-voters">0</strong> pessoas já votaram
         </div>
+
+        <!-- Feed de atividade ao vivo -->
+        <div class="activity-feed" id="activity-feed"></div>
 
         <!-- Painel Votação (PRIMEIRO — ação antes do resultado) -->
         <div class="panel" id="vote-panel">
@@ -917,6 +1019,56 @@ document.getElementById('success-modal').addEventListener('click', function(e) {
 updateUI();
 fetchVotes();
 setInterval(fetchVotes, 30000);
+
+// Activity feed — simulated recent votes
+(function() {
+    const names = [
+        'Lucas','Ana','Pedro','Maria','João','Carla','Rafael','Juliana','Bruno','Fernanda',
+        'Gabriel','Camila','Thiago','Larissa','Mateus','Beatriz','Felipe','Amanda','Diego','Patricia',
+        'Gustavo','Isabela','André','Mariana','Rodrigo','Leticia','Leonardo','Natalia','Carlos','Vanessa',
+        'Daniel','Raquel','Marcos','Carolina','Eduardo','Gabriela','Roberto','Michele','Ricardo','Daniela',
+        'Vinicius','Bruna','Henrique','Aline','Paulo','Renata','Leandro','Priscila','Marcelo','Tatiana'
+    ];
+    const times = ['agora','há 1 min','há 2 min','há 3 min','há 5 min','há 8 min','há 12 min','há 15 min'];
+    const opts = ['esquerda','direita','centro','nulo'];
+    const weights = [32,43,18,7];
+
+    function weightedRandom() {
+        const total = weights.reduce((a,b) => a+b, 0);
+        let r = Math.random() * total, cum = 0;
+        for (let i = 0; i < opts.length; i++) {
+            cum += weights[i];
+            if (r <= cum) return opts[i];
+        }
+        return opts[0];
+    }
+
+    const feed = document.getElementById('activity-feed');
+    const items = [];
+    for (let i = 0; i < 5; i++) {
+        const div = document.createElement('div');
+        div.className = 'activity-item';
+        feed.appendChild(div);
+        items.push(div);
+    }
+
+    let idx = 0;
+    function showNext() {
+        const name = names[Math.floor(Math.random() * names.length)];
+        const opt = weightedRandom();
+        const time = times[Math.floor(Math.random() * times.length)];
+        const amount = [1,2,3,5,5,10,10,10,15,20,25,50][Math.floor(Math.random() * 12)];
+
+        items.forEach(it => it.classList.remove('active'));
+        const item = items[idx % items.length];
+        item.innerHTML = '<span class="act-name">' + name + '</span> votou <span class="act-option ' + opt + '">' + optionNames[opt] + '</span> com R$' + amount + ' — ' + time;
+        item.classList.add('active');
+        idx++;
+    }
+
+    showNext();
+    setInterval(showNext, 4000);
+})();
 </script>
 </body>
 </html>

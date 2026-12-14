@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    width: 1200px; height: 630px;
+    background: #0b0e1a;
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    overflow: hidden;
+    position: relative;
+}
+body::before {
+    content: '';
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background:
+        radial-gradient(ellipse 80% 50% at 20% 40%, rgba(229,57,53,0.08) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 40% at 80% 60%, rgba(30,136,229,0.08) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 50% at 50% 20%, rgba(253,216,53,0.04) 0%, transparent 50%);
+    pointer-events: none;
+}
+.content { position: relative; z-index: 1; text-align: center; }
+h1 {
+    font-size: 5rem; font-weight: 900; letter-spacing: 6px;
+    background: linear-gradient(90deg, #ff5252, #ffee58, #42a5f5, #fff);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    margin-bottom: 16px;
+}
+.subtitle {
+    font-size: 1.6rem; font-weight: 600; color: rgba(255,255,255,0.75);
+    margin-bottom: 36px;
+}
+.spectrum {
+    display: flex; width: 700px; height: 48px; border-radius: 12px; overflow: hidden;
+    margin: 0 auto 24px;
+    border: 1px solid rgba(255,255,255,0.08);
+}
+.seg {
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; font-weight: 800; color: rgba(0,0,0,0.6);
+}
+.seg.esq { width: 32%; background: linear-gradient(90deg, #c62828, #ff5252); }
+.seg.cen { width: 18%; background: linear-gradient(90deg, #f9a825, #ffee58); }
+.seg.dir { width: 43%; background: linear-gradient(90deg, #1565c0, #42a5f5); }
+.seg.nul { width: 7%; background: linear-gradient(90deg, #616161, #9e9e9e); }
+.tagline {
+    font-size: 1.15rem; color: rgba(255,255,255,0.4); font-weight: 500;
+}
+.tagline strong { color: #fff; }
+.url {
+    position: absolute; bottom: 28px; right: 40px;
+    font-size: 1.1rem; font-weight: 700; color: rgba(255,255,255,0.3);
+    letter-spacing: 1px;
+}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="content">
+    <h1>SEU VOTO</h1>
+    <p class="subtitle">Escolha seu lado. Doe para votar. O dinheiro fala.</p>
+    <div class="spectrum">
+        <div class="seg esq">32%</div>
+        <div class="seg cen">18%</div>
+        <div class="seg dir">43%</div>
+        <div class="seg nul"></div>
+    </div>
+    <p class="tagline">De que lado <strong>você</strong> está?</p>
+</div>
+<div class="url">seuvoto.digital</div>
+</body>
+</html>
