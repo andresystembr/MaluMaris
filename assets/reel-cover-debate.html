@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    width: 1080px; height: 1920px;
+    background: #0b0e1a;
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    color: #fff;
+    overflow: hidden;
+    position: relative;
+}
+body::before {
+    content: '';
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background:
+        radial-gradient(ellipse 100% 50% at 0% 50%, rgba(229,57,53,0.12) 0%, transparent 50%),
+        radial-gradient(ellipse 100% 50% at 100% 50%, rgba(30,136,229,0.12) 0%, transparent 50%);
+    pointer-events: none;
+}
+.content {
+    position: relative; z-index: 1;
+    height: 100%;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    padding: 80px 60px;
+    text-align: center;
+}
+.vs-container {
+    display: flex; align-items: center; gap: 40px;
+    margin-bottom: 60px;
+}
+.side {
+    display: flex; flex-direction: column; align-items: center; gap: 16px;
+}
+.side-icon { font-size: 80px; }
+.side-name { font-size: 42px; font-weight: 900; }
+.side-name.esq { color: #ff5252; }
+.side-name.dir { color: #42a5f5; }
+.side-votes {
+    font-size: 60px; font-weight: 900;
+}
+.side-votes.esq { color: #ff5252; }
+.side-votes.dir { color: #42a5f5; }
+.side-label { font-size: 20px; color: rgba(255,255,255,0.4); font-weight: 600; text-transform: uppercase; letter-spacing: 2px; }
+
+.vs {
+    font-size: 72px; font-weight: 900;
+    color: rgba(255,255,255,0.15);
+    letter-spacing: 4px;
+}
+
+h1 {
+    font-size: 64px; font-weight: 900; line-height: 1.15;
+    margin-bottom: 24px;
+}
+h1 span {
+    background: linear-gradient(90deg, #ff5252, #ffee58, #42a5f5);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+
+.subtitle {
+    font-size: 28px; color: rgba(255,255,255,0.5); font-weight: 600;
+    margin-bottom: 50px;
+    line-height: 1.4;
+}
+
+.spectrum {
+    width: 800px; height: 56px; border-radius: 14px; overflow: hidden;
+    display: flex; margin-bottom: 40px;
+    border: 1px solid rgba(255,255,255,0.08);
+}
+.seg {
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; font-weight: 800; color: rgba(0,0,0,0.6);
+}
+.seg.esq { width: 32%; background: linear-gradient(90deg, #c62828, #ff5252); }
+.seg.cen { width: 18%; background: linear-gradient(90deg, #f9a825, #ffee58); }
+.seg.dir { width: 43%; background: linear-gradient(90deg, #1565c0, #42a5f5); }
+.seg.nul { width: 7%; background: linear-gradient(90deg, #616161, #9e9e9e); }
+
+.cta {
+    padding: 22px 60px; border-radius: 60px;
+    background: linear-gradient(135deg, #e53935, #fdd835, #1e88e5);
+    font-size: 26px; font-weight: 800; color: #fff;
+    text-transform: uppercase; letter-spacing: 2px;
+    box-shadow: 0 4px 30px rgba(229,57,53,0.3);
+    margin-bottom: 30px;
+}
+
+.url {
+    font-size: 24px; font-weight: 700; color: rgba(255,255,255,0.3);
+    letter-spacing: 1px;
+}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="content">
+    <h1><span>Quem está<br>vencendo?</span></h1>
+
+    <div class="vs-container">
+        <div class="side">
+            <div class="side-icon">🟥</div>
+            <div class="side-name esq">Esquerda</div>
+            <div class="side-votes esq">38</div>
+            <div class="side-label">votos</div>
+        </div>
+        <div class="vs">VS</div>
+        <div class="side">
+            <div class="side-icon">🟦</div>
+            <div class="side-name dir">Direita</div>
+            <div class="side-votes dir">51</div>
+            <div class="side-label">votos</div>
+        </div>
+    </div>
+
+    <div class="subtitle">Direita lidera com 13 votos de frente.<br>Seu lado precisa de você!</div>
+
+    <div class="spectrum">
+        <div class="seg esq">32%</div>
+        <div class="seg cen">18%</div>
+        <div class="seg dir">43%</div>
+        <div class="seg nul"></div>
+    </div>
+
+    <div class="cta">Vote agora — R$1 = 1 voto</div>
+    <div class="url">seuvoto.digital</div>
+</div>
+</body>
+</html>
