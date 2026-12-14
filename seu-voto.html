@@ -79,7 +79,7 @@
         .container { max-width: 1100px; margin: 0 auto; padding: 20px; }
 
         /* Header */
-        header { text-align: center; padding: 36px 0 32px; }
+        header { text-align: center; padding: 24px 0 18px; }
         header h1 {
             font-size: 3.4rem; font-weight: 900; letter-spacing: 4px;
             background: linear-gradient(90deg, #ff5252, #ffee58, #42a5f5, #fff, #ff5252);
@@ -104,14 +104,14 @@
         .main-flow {
             display: flex;
             flex-direction: column;
-            gap: 20px;
-            margin-bottom: 28px;
+            gap: 12px;
+            margin-bottom: 20px;
         }
 
         /* Social proof counter */
         .social-proof {
             text-align: center;
-            padding: 14px 20px;
+            padding: 10px 16px;
             background: rgba(255,255,255,0.03);
             border: 1px solid rgba(255,255,255,0.06);
             border-radius: 14px;
@@ -306,7 +306,7 @@
 
         /* ========== ESPECTRO BAR ========== */
         .spectrum-section {
-            margin-bottom: 28px;
+            margin-bottom: 14px;
         }
         .spectrum-label {
             display: flex; justify-content: space-between;
@@ -467,46 +467,37 @@
 
 
 
-        /* ========== COMO FUNCIONA ========== */
+        /* ========== COMO FUNCIONA (barra compacta) ========== */
         .how-it-works {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 16px;
-            margin-bottom: 28px;
-        }
-        .how-step {
-            text-align: center;
-            padding: 20px 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            margin-bottom: 16px;
+            padding: 10px 16px;
             background: rgba(255,255,255,0.025);
             border: 1px solid rgba(255,255,255,0.06);
-            border-radius: 16px;
-            position: relative;
+            border-radius: 12px;
+            flex-wrap: wrap;
         }
-        .how-step .step-num {
-            width: 32px; height: 32px; border-radius: 50%;
-            background: linear-gradient(135deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03));
-            border: 1px solid rgba(255,255,255,0.1);
-            display: flex; align-items: center; justify-content: center;
-            font-size: 0.8rem; font-weight: 800; color: rgba(255,255,255,0.5);
-            margin: 0 auto 10px;
+        .how-step {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.72rem;
+            color: rgba(255,255,255,0.5);
+            font-weight: 600;
+            white-space: nowrap;
         }
-        .how-step .step-icon { font-size: 1.6rem; margin-bottom: 8px; }
-        .how-step .step-title { font-size: 0.85rem; font-weight: 700; color: #fff; margin-bottom: 4px; }
-        .how-step .step-desc { font-size: 0.7rem; color: #505578; line-height: 1.4; }
-        @media (max-width: 768px) {
-            .how-it-works { grid-template-columns: 1fr; gap: 10px; }
-            .how-step { display: flex; align-items: center; gap: 14px; text-align: left; padding: 14px 16px; }
-            .how-step .step-num { margin: 0; flex-shrink: 0; }
-            .how-step .step-icon { display: none; }
-            .how-step .step-title { margin-bottom: 2px; }
-        }
+        .how-step strong { color: rgba(255,255,255,0.8); }
+        .how-arrow { color: rgba(255,255,255,0.2); font-size: 0.8rem; }
 
         /* ========== FEED DE ATIVIDADE ========== */
         .activity-feed {
             overflow: hidden;
             height: 36px;
             position: relative;
-            margin-bottom: 28px;
+            margin-bottom: 0;
             border-radius: 10px;
             background: rgba(255,255,255,0.02);
             border: 1px solid rgba(255,255,255,0.04);
@@ -566,32 +557,13 @@
         <p class="spectrum-desc" id="spectrum-desc">Doe para aumentar o poder do seu lado</p>
     </div>
 
-    <!-- Como funciona -->
+    <!-- Como funciona (barra compacta) -->
     <div class="how-it-works">
-        <div class="how-step">
-            <div class="step-num">1</div>
-            <div class="step-icon">&#x1F3AF;</div>
-            <div>
-                <div class="step-title">Escolha seu lado</div>
-                <div class="step-desc">Esquerda, Direita, Centro ou Nulo</div>
-            </div>
-        </div>
-        <div class="how-step">
-            <div class="step-num">2</div>
-            <div class="step-icon">&#x1F4B2;</div>
-            <div>
-                <div class="step-title">Doe via Pix</div>
-                <div class="step-desc">Cada R$1 = 1 voto pro seu lado</div>
-            </div>
-        </div>
-        <div class="how-step">
-            <div class="step-num">3</div>
-            <div class="step-icon">&#x1F3C6;</div>
-            <div>
-                <div class="step-title">Domine o ranking</div>
-                <div class="step-desc">O lado com mais votos lidera o espectro</div>
-            </div>
-        </div>
+        <span class="how-step"><strong>Escolha seu lado</strong></span>
+        <span class="how-arrow">&#x2192;</span>
+        <span class="how-step"><strong>Doe via Pix</strong> (R$1 = 1 voto)</span>
+        <span class="how-arrow">&#x2192;</span>
+        <span class="how-step"><strong>Domine o ranking</strong></span>
     </div>
 
     <!-- Social proof + Vote + Ranking -->
