@@ -658,12 +658,12 @@ function updateUI() {
     // Social proof counter
     document.getElementById('total-voters').textContent = totalVotes;
 
-    // Spectrum bar — based on amount (power)
+    // Spectrum bar — based on votes
     OPTIONS.forEach(opt => {
         const seg = document.getElementById('spec-' + opt);
-        const pct = totalAmount > 0 ? (data[opt].amount / totalAmount * 100) : 25;
+        const pct = totalVotes > 0 ? (data[opt].votes / totalVotes * 100) : 25;
         seg.style.width = pct + '%';
-        seg.textContent = pct >= 8 ? pct.toFixed(0) + '%' : '';
+        seg.textContent = pct >= 8 ? pct.toFixed(2) + '%' : '';
     });
 
     // Spectrum description
@@ -674,7 +674,7 @@ function updateUI() {
         const secondName = optionNames[sorted[1]];
         const secondVotes = data[sorted[1]].votes;
         const ahead = leaderVotes - secondVotes;
-        const pct = (data[sorted[0]].votes / totalVotes * 100).toFixed(1);
+        const pct = (data[sorted[0]].votes / totalVotes * 100).toFixed(2);
         let desc = '<strong>' + leaderName + '</strong> domina com ' + leaderVotes + ' votos (' + pct + '%)';
         if (ahead > 0) {
             desc += ' — ' + ahead + (ahead === 1 ? ' voto' : ' votos') + ' à frente de ' + secondName;
