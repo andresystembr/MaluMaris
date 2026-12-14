@@ -514,16 +514,16 @@
                     <div class="v-desc">Progressismo e igualdade social</div>
                     <div class="v-action">Votar</div>
                 </div>
-                <div class="vote-card centro" onclick="selectVote('centro')">
-                    <div class="v-icon">&#x1F7E8;</div>
-                    <div class="v-name">Centro</div>
-                    <div class="v-desc">Equilíbrio e moderação</div>
-                    <div class="v-action">Votar</div>
-                </div>
                 <div class="vote-card direita" onclick="selectVote('direita')">
                     <div class="v-icon">&#x1F7E6;</div>
                     <div class="v-name">Direita</div>
                     <div class="v-desc">Conservadorismo e liberdade econômica</div>
+                    <div class="v-action">Votar</div>
+                </div>
+                <div class="vote-card centro" onclick="selectVote('centro')">
+                    <div class="v-icon">&#x1F7E8;</div>
+                    <div class="v-name">Centro</div>
+                    <div class="v-desc">Equilíbrio e moderação</div>
                     <div class="v-action">Votar</div>
                 </div>
                 <div class="vote-card nulo" onclick="selectVote('nulo')">
@@ -668,11 +668,18 @@ function updateUI() {
 
     // Spectrum description
     if (totalAmount > 0) {
-        const sorted = [...OPTIONS].sort((a, b) => data[b].amount - data[a].amount);
+        const sorted = [...OPTIONS].sort((a, b) => data[b].votes - data[a].votes);
         const leaderName = optionNames[sorted[0]];
-        const leaderPct = (data[sorted[0]].amount / totalAmount * 100).toFixed(1);
-        document.getElementById('spectrum-desc').innerHTML =
-            '<strong>' + leaderName + '</strong> domina o espectro com ' + leaderPct + '% do poder total';
+        const leaderVotes = data[sorted[0]].votes;
+        const secondName = optionNames[sorted[1]];
+        const secondVotes = data[sorted[1]].votes;
+        const ahead = leaderVotes - secondVotes;
+        const pct = (data[sorted[0]].votes / totalVotes * 100).toFixed(1);
+        let desc = '<strong>' + leaderName + '</strong> domina com ' + leaderVotes + ' votos (' + pct + '%)';
+        if (ahead > 0) {
+            desc += ' — ' + ahead + (ahead === 1 ? ' voto' : ' votos') + ' à frente de ' + secondName;
+        }
+        document.getElementById('spectrum-desc').innerHTML = desc;
     }
 
     // Brilho sutil de fundo baseado no lider
