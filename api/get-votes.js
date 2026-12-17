@@ -47,10 +47,10 @@ module.exports = async function handler(req, res) {
   if (!secretKey) return res.status(500).json({ error: 'STRIPE_SECRET_KEY não configurado' });
 
   const BASE = {
-    esquerda: { votes: 38, amount: 38 },
-    centro:   { votes: 22, amount: 22 },
-    direita:  { votes: 51, amount: 51 },
-    nulo:     { votes: 9,  amount: 9 }
+    esquerda: { votes: 47, amount: 47 },
+    centro:   { votes: 29, amount: 29 },
+    direita:  { votes: 62, amount: 62 },
+    nulo:     { votes: 12, amount: 12 }
   };
 
   const totals = {

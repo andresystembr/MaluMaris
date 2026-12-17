@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    width: 1080px; height: 1920px;
+    background: #0b0e1a;
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    color: #fff;
+    overflow: hidden;
+    position: relative;
+}
+body::before {
+    content: '';
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background:
+        radial-gradient(ellipse 100% 50% at 0% 50%, rgba(229,57,53,0.10) 0%, transparent 50%),
+        radial-gradient(ellipse 100% 50% at 100% 50%, rgba(30,136,229,0.10) 0%, transparent 50%),
+        radial-gradient(ellipse 80% 40% at 50% 30%, rgba(253,216,53,0.05) 0%, transparent 50%);
+    pointer-events: none;
+}
+.content {
+    position: relative; z-index: 1;
+    height: 100%;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    padding: 100px 60px;
+    text-align: center;
+}
+
+.emoji-top { font-size: 80px; margin-bottom: 30px; }
+
+h1 {
+    font-size: 72px; font-weight: 900; line-height: 1.1;
+    margin-bottom: 20px;
+    background: linear-gradient(90deg, #ff5252, #ffee58, #42a5f5);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+
+.subtitle {
+    font-size: 32px; color: rgba(255,255,255,0.6); font-weight: 600;
+    margin-bottom: 50px;
+    line-height: 1.4;
+}
+
+.spectrum {
+    width: 800px; height: 52px; border-radius: 14px; overflow: hidden;
+    display: flex; margin-bottom: 40px;
+    border: 1px solid rgba(255,255,255,0.08);
+}
+.seg {
+    display: flex; align-items: center; justify-content: center;
+    font-size: 17px; font-weight: 800; color: rgba(0,0,0,0.6);
+}
+.seg.esq { width: 32%; background: linear-gradient(90deg, #c62828, #ff5252); }
+.seg.cen { width: 18%; background: linear-gradient(90deg, #f9a825, #ffee58); }
+.seg.dir { width: 43%; background: linear-gradient(90deg, #1565c0, #42a5f5); }
+.seg.nul { width: 7%; background: linear-gradient(90deg, #616161, #9e9e9e); }
+
+.lead-text {
+    font-size: 24px; color: rgba(255,255,255,0.45); font-weight: 600;
+    margin-bottom: 50px;
+}
+.lead-text strong { color: #42a5f5; }
+
+.cta {
+    padding: 24px 70px; border-radius: 60px;
+    background: linear-gradient(135deg, #e53935, #fdd835, #1e88e5);
+    font-size: 30px; font-weight: 900; color: #fff;
+    text-transform: uppercase; letter-spacing: 3px;
+    box-shadow: 0 6px 40px rgba(229,57,53,0.3), 0 0 80px rgba(30,136,229,0.15);
+    margin-bottom: 20px;
+}
+
+.rule {
+    font-size: 22px; color: rgba(255,255,255,0.35); font-weight: 500;
+    margin-bottom: 50px;
+}
+
+.url {
+    font-size: 28px; font-weight: 700; color: rgba(255,255,255,0.3);
+    letter-spacing: 1px;
+}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="content">
+    <div class="emoji-top">🗳️</div>
+    <h1>Já votou<br>hoje?</h1>
+    <p class="subtitle">A batalha do espectro<br>político está aberta!</p>
+
+    <div class="spectrum">
+        <div class="seg esq">32%</div>
+        <div class="seg cen">18%</div>
+        <div class="seg dir">43%</div>
+        <div class="seg nul"></div>
+    </div>
+
+    <p class="lead-text"><strong>Direita</strong> lidera — mas tudo pode mudar</p>
+
+    <div class="cta">Vote agora</div>
+    <p class="rule">Cada R$1 via Pix = 1 voto</p>
+
+    <div class="url">seuvoto.digital</div>
+</div>
+</body>
+</html>

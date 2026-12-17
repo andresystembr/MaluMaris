@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    width: 1080px; height: 1920px;
+    background: #0b0e1a;
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    color: #fff;
+    overflow: hidden;
+    position: relative;
+}
+body::before {
+    content: '';
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background:
+        radial-gradient(ellipse 100% 50% at 0% 50%, rgba(229,57,53,0.10) 0%, transparent 50%),
+        radial-gradient(ellipse 100% 50% at 100% 50%, rgba(30,136,229,0.10) 0%, transparent 50%);
+    pointer-events: none;
+}
+.content {
+    position: relative; z-index: 1;
+    height: 100%;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    padding: 100px 60px;
+    text-align: center;
+}
+
+.big-number {
+    font-size: 160px; font-weight: 900;
+    background: linear-gradient(90deg, #ff5252, #ffee58, #42a5f5);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    line-height: 1;
+    margin-bottom: 10px;
+}
+
+h1 {
+    font-size: 48px; font-weight: 800;
+    color: rgba(255,255,255,0.8);
+    margin-bottom: 50px;
+}
+
+.ranking {
+    width: 100%;
+    display: flex; flex-direction: column; gap: 18px;
+    margin-bottom: 50px;
+}
+.rank-row {
+    display: flex; align-items: center; gap: 16px;
+    padding: 18px 24px;
+    border-radius: 16px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.06);
+}
+.rank-row.leader {
+    background: rgba(255,215,0,0.05);
+    border-color: rgba(255,215,0,0.15);
+}
+.rank-pos {
+    width: 40px; height: 40px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; font-weight: 900; flex-shrink: 0;
+    background: rgba(255,255,255,0.06); color: #6b7094;
+}
+.rank-row.leader .rank-pos {
+    background: linear-gradient(135deg, #ffd700, #ffaa00); color: #1a1a2e;
+}
+.rank-name { flex: 1; font-size: 26px; font-weight: 700; text-align: left; }
+.rank-votes { font-size: 26px; font-weight: 900; }
+.rank-row.dir .rank-votes { color: #42a5f5; }
+.rank-row.esq .rank-votes { color: #ff5252; }
+.rank-row.cen .rank-votes { color: #ffee58; }
+.rank-row.nul .rank-votes { color: #9e9e9e; }
+
+.cta {
+    font-size: 28px; color: rgba(255,255,255,0.5); font-weight: 600;
+    margin-bottom: 16px;
+}
+.cta strong { color: #fff; }
+
+.url {
+    font-size: 28px; font-weight: 700; color: rgba(255,255,255,0.3);
+    letter-spacing: 1px;
+}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="content">
+    <div class="big-number">150</div>
+    <h1>votos e contando!</h1>
+
+    <div class="ranking">
+        <div class="rank-row dir leader">
+            <div class="rank-pos">1</div>
+            <div class="rank-name">Direita</div>
+            <div class="rank-votes">62 votos</div>
+        </div>
+        <div class="rank-row esq">
+            <div class="rank-pos">2</div>
+            <div class="rank-name">Esquerda</div>
+            <div class="rank-votes">47 votos</div>
+        </div>
+        <div class="rank-row cen">
+            <div class="rank-pos">3</div>
+            <div class="rank-name">Centro</div>
+            <div class="rank-votes">29 votos</div>
+        </div>
+        <div class="rank-row nul">
+            <div class="rank-pos">4</div>
+            <div class="rank-name">Nulo</div>
+            <div class="rank-votes">12 votos</div>
+        </div>
+    </div>
+
+    <p class="cta"><strong>Seu lado precisa de você!</strong><br>Cada R$1 = 1 voto via Pix</p>
+    <div class="url">seuvoto.digital</div>
+</div>
+</body>
+</html>
